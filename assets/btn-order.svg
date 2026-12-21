@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="212" height="70" viewBox="0 0 212 70" role="img" lang="en" aria-labelledby="title">
+<title id="title">GitHub</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-reduced-motion: no-preference){
+.gleam{animation:gleam 4700ms ease-in-out 0ms infinite backwards}
+@keyframes gleam{0%,100%{transform:translateX(0);opacity:.24}50%{transform:translateX(90px);opacity:1}}
+}
+</style>
+<defs>
+
+<linearGradient id="bg" x2="1" y2="1"><stop offset="0" stop-color="#132343"/><stop offset="1" stop-color="#0c182d"/></linearGradient>
+<linearGradient id="line" ><stop offset="0" stop-color="#a8acff" stop-opacity="0.1"/><stop offset="0.5" stop-color="#9efff1"/><stop offset="1" stop-color="#41ffcd" stop-opacity="0.1"/></linearGradient>
+</defs>
+<g transform="translate(0 3)">
+<rect x="1" y="1" width="210" height="62" rx="15" fill="url(#bg)" stroke="#577795" stroke-width="1.8"/>
+<g transform="translate(56 32)">
+<rect x="-14" y="-15" width="28" height="30" rx="5" fill="none" stroke="#69ffda" stroke-width="2.6"/>
+<path d="M-7 -6H7M-7 0H7M-7 6H0" fill="none" stroke="#69ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="86" y="40" font-size="23.5" font-weight="610" fill="#f4f8ff">GitHub</text>
+<rect x="19" y="0" width="86" height="3.5" rx="1.75" fill="url(#line)" class="gleam" style="animation-delay:-1200ms"/>
+</g>
+</svg>

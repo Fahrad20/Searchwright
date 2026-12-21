@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="244" viewBox="0 0 720 244" role="img" lang="en" aria-labelledby="title">
+<title id="title">Send your site URL on Telegram to @fahrad_l.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+</style>
+<defs>
+<clipPath id="frame"><rect x="0" y="0" width="720" height="244" rx="28" fill="white"/>
+</clipPath>
+<linearGradient id="sky" x2="1" y2="1"><stop offset="0" stop-color="#0b1429"/><stop offset="0.5" stop-color="#060b1a"/><stop offset="1" stop-color="#080e21"/></linearGradient>
+<radialGradient id="blue" ><stop offset="0" stop-color="#335dff"/><stop offset="0.5" stop-color="#335dff" stop-opacity="0.35"/><stop offset="1" stop-color="#335dff" stop-opacity="0"/></radialGradient>
+<radialGradient id="sea" ><stop offset="0" stop-color="#01eac6"/><stop offset="0.5" stop-color="#01eac6" stop-opacity="0.35"/><stop offset="1" stop-color="#01eac6" stop-opacity="0"/></radialGradient>
+<radialGradient id="light" ><stop offset="0" stop-color="#c7faff"/><stop offset="0.5" stop-color="#c7faff" stop-opacity="0.35"/><stop offset="1" stop-color="#c7faff" stop-opacity="0"/></radialGradient>
+<radialGradient id="violet" ><stop offset="0" stop-color="#7945ff"/><stop offset="0.5" stop-color="#7945ff" stop-opacity="0.35"/><stop offset="1" stop-color="#7945ff" stop-opacity="0"/></radialGradient>
+<path d="M0 -10 Q.8 -.9 9 0 Q.8 .8 0 10 Q-.8 .8 -9 0 Q-.8 -.9 0 -10" fill="#d5faff" id="spark"/>
+<linearGradient id="wave" ><stop offset="0" stop-color="#637aff" stop-opacity="0.04"/><stop offset="0.25" stop-color="#6b88ff" stop-opacity="0.85"/><stop offset="0.5" stop-color="#93efff" stop-opacity="0.7"/><stop offset="0.75" stop-color="#64ffdf" stop-opacity="0.85"/><stop offset="1" stop-color="#94b4ff" stop-opacity="0.36"/></linearGradient>
+<linearGradient id="fold1" ><stop offset="0" stop-color="#dffffe"/><stop offset="0.5" stop-color="#76faea"/><stop offset="1" stop-color="#2cefb5"/></linearGradient>
+<linearGradient id="fold2" x2="1" y2="1"><stop offset="0" stop-color="#4fbbf9"/><stop offset="0.5" stop-color="#5265ea"/><stop offset="1" stop-color="#203673"/></linearGradient>
+<linearGradient id="fold3" x2="1" y2="1"><stop offset="0" stop-color="#84e4fa"/><stop offset="1" stop-color="#438aff"/></linearGradient>
+<linearGradient id="fold4" x2="1" y2="1"><stop offset="0" stop-color="#fcffff"/><stop offset="0.5" stop-color="#90ffee"/><stop offset="1" stop-color="#49b6f6"/></linearGradient>
+<linearGradient id="track" ><stop offset="0" stop-color="#7e60ec" stop-opacity="0"/><stop offset="0.5" stop-color="#7b92ff" stop-opacity="0.9"/><stop offset="1" stop-color="#62ffe9"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="720" height="244" fill="url(#sky)"/>
+<ellipse cx="563" cy="130" rx="281" ry="238" fill="url(#blue)" opacity="0.57"/>
+<ellipse cx="666" cy="144" rx="240" ry="200" fill="url(#sea)" opacity="0.44"/>
+<circle cx="287" cy="31" r="1" fill="#b3c4e3" opacity="0.18"/>
+<circle cx="278" cy="210" r="1.4" fill="#b3c4e3" opacity="0.4"/>
+<circle cx="165" cy="128" r="0.75" fill="#90efff" opacity="0.31"/>
+<circle cx="382" cy="92" r="0.75" fill="#b3c4e3" opacity="0.31"/>
+<circle cx="456" cy="117" r="1" fill="#99aaff" opacity="0.53"/>
+<circle cx="445" cy="176" r="1.8" fill="#99aaff" opacity="0.18"/>
+<circle cx="286" cy="18" r="1.4" fill="#b3c4e3" opacity="0.14"/>
+<circle cx="474" cy="150" r="1.4" fill="#90efff" opacity="0.24"/>
+<circle cx="569" cy="96" r="1.4" fill="#b3c4e3" opacity="0.27"/>
+<circle cx="138" cy="2" r="1.4" fill="#b3c4e3" opacity="0.62"/>
+<circle cx="19" cy="160" r="1.4" fill="#90efff" opacity="0.27"/>
+<circle cx="100" cy="221" r="1" fill="#b3c4e3" opacity="0.33"/>
+<circle cx="378" cy="24" r="1.4" fill="#b3c4e3" opacity="0.6"/>
+<circle cx="492" cy="92" r="1.8" fill="#99aaff" opacity="0.34"/>
+<circle cx="277" cy="207" r="1.8" fill="#b3c4e3" opacity="0.29"/>
+<circle cx="448" cy="135" r="1" fill="#b3c4e3" opacity="0.18"/>
+<circle cx="151" cy="178" r="1.4" fill="#90efff" opacity="0.43"/>
+<circle cx="82" cy="22" r="1.8" fill="#99aaff" opacity="0.23"/>
+<circle cx="508" cy="54" r="1.4" fill="#b3c4e3" opacity="0.4"/>
+<circle cx="111" cy="221" r="1.4" fill="#99aaff" opacity="0.34"/>
+<circle cx="333" cy="68" r="0.75" fill="#b3c4e3" opacity="0.22"/>
+<circle cx="494" cy="104" r="1.8" fill="#90efff" opacity="0.5"/>
+<circle cx="92" cy="141" r="1.4" fill="#90efff" opacity="0.31"/>
+<circle cx="450" cy="236" r="1.8" fill="#b3c4e3" opacity="0.55"/>
+<circle cx="46" cy="127" r="0.75" fill="#b3c4e3" opacity="0.55"/>
+<circle cx="167" cy="0" r="1" fill="#90efff" opacity="0.53"/>
+<circle cx="328" cy="132" r="1.4" fill="#90efff" opacity="0.28"/>
+<circle cx="678" cy="64" r="1.4" fill="#b3c4e3" opacity="0.52"/>
+<g transform="translate(414 102) scale(0.79)">
+<ellipse cx="0" cy="0" rx="20" ry="20" fill="url(#light)" opacity="0.27"/>
+<use xlink:href="#spark"/>
+</g>
+<g transform="translate(548 54) scale(0.73)">
+<ellipse cx="0" cy="0" rx="20" ry="20" fill="url(#light)" opacity="0.27"/>
+<use xlink:href="#spark"/>
+</g>
+<g transform="translate(661 176) scale(0.85)">
+<ellipse cx="0" cy="0" rx="20" ry="20" fill="url(#light)" opacity="0.27"/>
+<use xlink:href="#spark"/>
+</g>
+<path d="M179 245Q456 221 563 131" fill="none" stroke="url(#track)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M179 263Q456 212 563 137" fill="none" stroke="url(#track)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+<path d="M179 281Q456 203 563 143" fill="none" stroke="url(#track)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.44"/>
+<path d="M179 299Q456 194 563 149" fill="none" stroke="url(#track)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.36"/>
+<g transform="translate(563 124) scale(0.72)">
+<g>
+<path d="M-154 -19L166 -107L-42 13Z" fill="url(#fold1)" stroke="#eeffff" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-42 13L166 -107L-18 102Z" fill="url(#fold2)" stroke="#79eeff" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M-18 102L-6 22L32 53Z" fill="url(#fold3)" stroke="#a8cdff" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M-6 22L166 -107L104 104Z" fill="url(#fold4)" stroke="#ccfcff" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M3 20L166 -107L47 36Z" fill="#aafffa" opacity="0.17"/>
+<path d="M-143 -19L148 -101" fill="none" stroke="#f8ffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<text x="40" y="73" font-size="44" font-weight="640" fill="#f4f8ff">Send your</text>
+<text x="40" y="126" font-size="44" font-weight="640" fill="#f4f8ff">site URL</text>
+<text x="40" y="194" font-size="32" font-weight="550" fill="#69ffda">Telegram / @fahrad_l</text>
+</g>
+</svg>

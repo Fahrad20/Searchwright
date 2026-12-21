@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="486" viewBox="0 0 720 486" role="img" lang="ru" aria-labelledby="title">
+<title id="title">Тестовый сайт. Найдена 101 ошибка из 101, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 1,8 секунды.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+@media (prefers-reduced-motion: no-preference){
+.pass{animation:pass 6400ms ease-in-out 0ms infinite backwards}
+@keyframes pass{0%,18%,100%{opacity:.34}28%,85%{opacity:1}}
+.spin{animation:spin 9800ms linear 0ms infinite backwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reverse{animation:reverse 16200ms linear 0ms infinite backwards}
+@keyframes reverse{to{transform:rotate(-360deg)}}
+.fast{animation:fast 1900ms linear 0ms infinite backwards}
+@keyframes fast{to{stroke-dashoffset:-183}}
+}
+</style>
+<defs>
+<clipPath id="frame"><rect x="0" y="0" width="720" height="486" rx="28" fill="white"/>
+</clipPath>
+<linearGradient id="paper" x2="1" y2="1"><stop offset="0" stop-color="#e3fcf6"/><stop offset="0.5" stop-color="#e6f4ff"/><stop offset="1" stop-color="#eae8ff"/></linearGradient>
+<linearGradient id="speed" ><stop offset="0" stop-color="#7872e9"/><stop offset="1" stop-color="#36359d"/></linearGradient>
+<linearGradient id="mint" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#16bd9d"/><stop offset="1" stop-color="#077f78"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="720" height="486" fill="url(#paper)"/>
+<path d="M54 162H666 M54 324H666" fill="none" stroke="#a4b8d9" stroke-width="1.5" opacity="0.7"/>
+<g transform="translate(171 81) scale(0.78)">
+<g transform="translate(-159 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-6200ms"/>
+</g>
+<g transform="translate(-143 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-6108ms"/>
+</g>
+<g transform="translate(-127 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-6016ms"/>
+</g>
+<g transform="translate(-111 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5924ms"/>
+</g>
+<g transform="translate(-95 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5832ms"/>
+</g>
+<g transform="translate(-79 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5740ms"/>
+</g>
+<g transform="translate(-63 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5648ms"/>
+</g>
+<g transform="translate(-47 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5556ms"/>
+</g>
+<g transform="translate(-31 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5464ms"/>
+</g>
+<g transform="translate(-15 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5372ms"/>
+</g>
+<g transform="translate(1 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5280ms"/>
+</g>
+<g transform="translate(17 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5188ms"/>
+</g>
+<g transform="translate(33 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5096ms"/>
+</g>
+<g transform="translate(49 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-5004ms"/>
+</g>
+<g transform="translate(65 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4912ms"/>
+</g>
+<g transform="translate(81 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4820ms"/>
+</g>
+<g transform="translate(97 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4728ms"/>
+</g>
+<g transform="translate(113 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4636ms"/>
+</g>
+<g transform="translate(129 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4544ms"/>
+</g>
+<g transform="translate(145 -32)">
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1m0 16v.1m0 16v.1m0 16v.1m0 16v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4452ms"/>
+</g>
+<g transform="translate(161 -2)">
+<path d="M0 0v.1" fill="none" stroke="#b3e1df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray=".1 15.9"/>
+<path d="M0 0v.1" fill="none" stroke="#008079" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-4360ms"/>
+</g>
+</g>
+<g transform="translate(171 243) scale(0.96)">
+<circle cx="0" cy="0" r="22" fill="none" stroke="#245ac5" stroke-width="4"/>
+<circle cx="0" cy="0" r="37" fill="none" stroke="#245ac5" stroke-width="3" opacity="0.6" stroke-dasharray="42 16" class="spin"/>
+<circle cx="0" cy="0" r="51" fill="none" stroke="#245ac5" stroke-width="2" opacity="0.36" stroke-dasharray="68 12" class="reverse"/>
+<path d="M-9 0L-3 6L9 -6" fill="none" stroke="#245ac5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-66" cy="0" r="6" fill="#245ac5" class="pass" style="animation-delay:-4300ms"/>
+<circle cx="-82" cy="0" r="5.3" fill="#245ac5" class="pass" style="animation-delay:-4070ms"/>
+<circle cx="-98" cy="0" r="4.6" fill="#245ac5" class="pass" style="animation-delay:-3840ms"/>
+<circle cx="-114" cy="0" r="3.9" fill="#245ac5" class="pass" style="animation-delay:-3610ms"/>
+<circle cx="-130" cy="0" r="3.2" fill="#245ac5" class="pass" style="animation-delay:-3380ms"/>
+<circle cx="66" cy="0" r="6" fill="#245ac5" class="pass" style="animation-delay:-4300ms"/>
+<circle cx="82" cy="0" r="5.3" fill="#245ac5" class="pass" style="animation-delay:-4070ms"/>
+<circle cx="98" cy="0" r="4.6" fill="#245ac5" class="pass" style="animation-delay:-3840ms"/>
+<circle cx="114" cy="0" r="3.9" fill="#245ac5" class="pass" style="animation-delay:-3610ms"/>
+<circle cx="130" cy="0" r="3.2" fill="#245ac5" class="pass" style="animation-delay:-3380ms"/>
+</g>
+<g transform="translate(171 405) scale(0.9)">
+<path d="M-125 -32h156" fill="none" stroke="#c7c6fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-125 -32h156" fill="none" stroke="#5748c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="67 116" class="fast" style="animation-delay:0ms"/>
+<path d="M-109 -16h156" fill="none" stroke="#c7c6fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-109 -16h156" fill="none" stroke="#5748c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="67 116" class="fast" style="animation-delay:-735ms"/>
+<path d="M-125 0h156" fill="none" stroke="#c7c6fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-125 0h156" fill="none" stroke="#5748c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="67 116" class="fast" style="animation-delay:-1470ms"/>
+<path d="M-109 16h156" fill="none" stroke="#c7c6fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-109 16h156" fill="none" stroke="#5748c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="67 116" class="fast" style="animation-delay:-2205ms"/>
+<path d="M-125 32h156" fill="none" stroke="#c7c6fa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-125 32h156" fill="none" stroke="#5748c1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="67 116" class="fast" style="animation-delay:-2940ms"/>
+<path d="M54 -32l30 32l-30 32" fill="none" stroke="#5748c1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-2900ms"/>
+<path d="M77 -32l30 32l-30 32" fill="none" stroke="#5748c1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-2640ms"/>
+<path d="M100 -32l30 32l-30 32" fill="none" stroke="#5748c1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-2380ms"/>
+</g>
+<text x="347" y="81" font-size="66" font-weight="690" letter-spacing="-0.8" fill="#008079">101/101</text>
+<text x="348" y="128" font-size="36" font-weight="540" fill="#101f42">ошибок найдено</text>
+<text x="347" y="243" font-size="66" font-weight="690" letter-spacing="-0.8" fill="#245ac5">0</text>
+<text x="348" y="290" font-size="36" font-weight="540" fill="#101f42">ложных тревог</text>
+<text x="347" y="405" font-size="66" font-weight="690" letter-spacing="-0.8" fill="#5748c1">1,8 с</text>
+<text x="348" y="452" font-size="36" font-weight="540" fill="#101f42">на 500 страниц</text>
+</g>
+</svg>
