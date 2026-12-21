@@ -1,6 +1,7 @@
 name: "Question / Вопрос"
 description: "Ask about Searchwright, a demo or the terms / Вопрос о Searchwright, демонстрации или условиях"
 title: "Question / Вопрос: "
+labels: ["question"]
 body:
   - type: markdown
     attributes:

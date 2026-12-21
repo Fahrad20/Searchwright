@@ -1,6 +1,7 @@
 name: "Order an audit / Заказать аудит"
 description: "Audit, fixes in your code, monitoring or team access / Аудит, исправления в коде, мониторинг или доступ для команды"
 title: "Request / Заявка: "
+labels: ["project request"]
 body:
   - type: markdown
     attributes:
