@@ -191,11 +191,9 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 <path d="M-20 555C270 519 431 610 733 547.2 S1050 488 1290 372" fill="none" stroke="url(#wave)" stroke-width="1.15" opacity="0.2"/>
 <path d="M-20 560C270 516 431 624 733 553.8 S1050 499 1290 374" fill="none" stroke="url(#wave)" stroke-width="1.15" opacity="0.16"/>
 <g transform="translate(65 69)">
-<g transform="translate(21 21)">
-<g transform="translate(0 0) scale(1.03)">
-<circle cx="0" cy="0" r="19" fill="none" stroke="#69ffda" stroke-width="5.5"/>
-<path d="M14 14L26 26" fill="none" stroke="#69ffda" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M-8 0L-2 6L9 -6" fill="none" stroke="#69ffda" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-2 -5)">
+<g transform="translate(0 0) scale(0.54)">
+<path fill="#FDF8E8" fill-rule="evenodd" d="M25 51H63V55L57 59L62 96.48A48 48 0 0 0 97.58 56.34L45 41L91.5 25.87A48 48 0 1 0 26 91.57L31 59L25 55ZM25 31L39 20L42 13H46L49 20L63 31ZM32 35H41V47H32Z"/><path fill="#FDF8E8" fill-rule="evenodd" d="M26 73Q44 71 59 60L61 71Q45 81 24 84Z"/><path fill="#FFEA15" fill-rule="evenodd" d="M51 41L94 31Q98 40 98 51Z"/>
 </g>
 </g>
 <text x="70" y="30" font-size="22" font-weight="650" letter-spacing="2.1" fill="#b3c4e3">ПЛАГИН ДЛЯ CLAUDE CODE</text>
