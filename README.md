@@ -75,11 +75,11 @@ Searchwright rendered the pages in a browser and found **134 canonical loops**. 
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/benchmark-mobile.svg">
     <source media="(max-width: 600px)" srcset="assets/benchmark-mobile.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/benchmark.svg">
-    <img src="assets/benchmark.svg" width="100%" alt="Test site. 101 of 101 planted bugs detected, zero false positives. 1.8 seconds from crawling 500 pages to generating the HTML report.">
+    <img src="assets/benchmark.svg" width="100%" alt="Test site. 105 of 105 planted bugs detected, zero false positives. 2.3 seconds from crawling 500 pages to generating the HTML report.">
   </picture>
 </p>
 
-The benchmark measured time from crawl to HTML report on an Apple M1 Pro on 19 November 2026. The test site has deliberately planted bugs and 26 clean pages. It was built alongside the checks, so these numbers don’t compare Searchwright with other tools.
+The benchmark measured time from crawl to HTML report on an Apple M1 Pro on 25 December 2026, the median of five runs. The test site has deliberately planted bugs and 26 clean pages. It was built alongside the checks, so these numbers don’t compare Searchwright with other tools.
 
 ## Request an audit
 

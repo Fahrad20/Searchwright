@@ -75,11 +75,11 @@ Searchwright отрисовал страницы в браузере и нашё
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/benchmark-mobile.ru.svg">
     <source media="(max-width: 600px)" srcset="assets/benchmark-mobile.ru.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/benchmark.ru.svg">
-    <img src="assets/benchmark.ru.svg" width="100%" alt="Тестовый сайт. Обнаружена 101 ошибка из 101, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 1,8 секунды.">
+    <img src="assets/benchmark.ru.svg" width="100%" alt="Тестовый сайт. Обнаружено 105 ошибок из 105, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 2,3 секунды.">
   </picture>
 </p>
 
-19 ноября 2026 года на Apple M1 Pro измерили время от начала обхода до готового HTML-отчёта. В тесте были страницы с заранее известными ошибками и 26 чистых страниц. Сайт сделан вместе с проверками, поэтому сравнивать по этим цифрам Searchwright с другими инструментами нельзя.
+25 декабря 2026 года на Apple M1 Pro измерили время от начала обхода до готового HTML-отчёта, взята медиана пяти запусков. В тесте были страницы с заранее известными ошибками и 26 чистых страниц. Сайт сделан вместе с проверками, поэтому сравнивать по этим цифрам Searchwright с другими инструментами нельзя.
 
 ## Заказать аудит
 
