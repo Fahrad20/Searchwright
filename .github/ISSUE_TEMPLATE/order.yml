@@ -1,5 +1,5 @@
 name: "Order an audit / Заказать аудит"
-description: "Audit, fixes in your code, monitoring or team access / Аудит, исправления в коде, мониторинг или доступ для команды"
+description: "Audit, fixes in your code or monitoring / Аудит, исправления в коде или мониторинг"
 title: "Request / Заявка: "
 labels: ["project request"]
 body:
@@ -17,7 +17,7 @@ body:
         - label: "Site audit / Аудит сайта"
         - label: "Audit and fixes in the code / Аудит и исправления в коде"
         - label: "Monitoring after releases / Мониторинг после релизов"
-        - label: "White-label reports or team access / Отчёты под вашим брендом или доступ для команды"
+        - label: "White-label reports / Отчёты под вашим брендом"
         - label: "A demo first / Сначала демонстрация"
   - type: input
     id: site

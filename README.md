@@ -99,7 +99,7 @@ The benchmark measured time from crawl to HTML report on an Apple M1 Pro on 26 D
 
 ## Request an audit
 
-Tell me what you need and I’ll send a quote for an audit, code fixes or monitoring. Agencies can get branded reports and teams can request private access.
+Tell me what you need and I’ll send a quote for an audit, code fixes or monitoring. Agencies can get branded reports.
 
 <p align="center">
   <a href="https://t.me/fahrad_l">
