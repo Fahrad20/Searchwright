@@ -10,6 +10,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="#пример">Пример</a> ·
+  <a href="#пример-отчёта">Отчёт</a> ·
   <a href="#результаты">Замеры</a> ·
   <a href="#заказать-аудит"><b>Заказать</b></a>
 </p>
@@ -47,6 +48,21 @@ Searchwright проверяет до **50 000 URL** за один обход п�
 
 В вымышленном магазине на **18 карточках товаров** тег `canonical` указывал на другой адрес. Тот сразу перенаправлял поисковика назад. Searchwright указал прямой адрес каждой карточки и проверил все 18 правок.
 
+## Пример отчёта
+
+<p align="center">
+  <a href="https://fahrad20.github.io/Searchwright/report/ru/">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/report-mobile.ru.webp">
+      <source media="(max-width: 600px)" srcset="assets/report-mobile.ru.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/report.ru.webp">
+      <img src="assets/report.ru.webp" width="100%" alt="Запись экрана: пример отчёта. На первом экране оценка 75 из 100 и главные проблемы. По щелчку на проблему открываются её адрес, доказательство и рекомендация. Из содержания можно перейти к плану действий.">
+    </picture>
+  </a>
+</p>
+
+Это аудит тестового сайта: **132 страницы, 90 находок**. У каждой указаны адреса, доказательство и рекомендация. **[Открыть полный отчёт](https://fahrad20.github.io/Searchwright/report/ru/)** можно с телефона и с компьютера.
+
 ## Результаты
 
 <p align="center">
@@ -75,11 +91,11 @@ Searchwright отрисовал страницы в браузере и нашё
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/benchmark-mobile.ru.svg">
     <source media="(max-width: 600px)" srcset="assets/benchmark-mobile.ru.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/benchmark.ru.svg">
-    <img src="assets/benchmark.ru.svg" width="100%" alt="Тестовый сайт. Обнаружено 105 ошибок из 105, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 2,3 секунды.">
+    <img src="assets/benchmark.ru.svg" width="100%" alt="Тестовый сайт. Обнаружено 120 ошибок из 120, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 2,4 секунды.">
   </picture>
 </p>
 
-25 декабря 2026 года на Apple M1 Pro измерили время от начала обхода до готового HTML-отчёта, взята медиана пяти запусков. В тесте были страницы с заранее известными ошибками и 26 чистых страниц. Сайт сделан вместе с проверками, поэтому сравнивать по этим цифрам Searchwright с другими инструментами нельзя.
+26 декабря 2026 года на Apple M1 Pro измерили время от начала обхода до готового HTML-отчёта, взята медиана пяти запусков. В тесте были страницы с заранее известными ошибками и 33 чистые страницы. Сайт сделан вместе с проверками, поэтому сравнивать по этим цифрам Searchwright с другими инструментами нельзя.
 
 ## Заказать аудит
 

@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пример отчёта по SEO-аудиту | Searchwright</title>
+<meta name="description" content="Полный отчёт Searchwright: 132 страницы тестового сайта с намеренными ошибками, находок: 90, у каждой есть адреса, фрагмент кода и рекомендация.">
+<link rel="canonical" href="https://fahrad20.github.io/Searchwright/report/ru/">
+<link rel="alternate" hreflang="en" href="https://fahrad20.github.io/Searchwright/report/">
+<link rel="alternate" hreflang="ru" href="https://fahrad20.github.io/Searchwright/report/ru/">
+<style>
+.sample-bar{font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b1530;color:#e8eefc;
+box-shadow:0 0 0 100vmax #0b1530;clip-path:inset(0 -100vmax);padding:10px 0;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.sample-bar span{flex:1 1 auto}
+.sample-bar a{color:#7fe9d4;text-decoration:underline;text-underline-offset:3px}
+@media print{.sample-bar{display:none}}
+</style>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @top-right {
+      content: string(section, first-except);
+      font-size: 8pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-center {
+      content: "Страница " counter(page) " из " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Конфиденциально";
+      font-size: 7pt;
+      color: #d6d3cc;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "test-site.example SEO-отчёт";
+      font-size: 8pt;
+      color: #cbd5e1;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background: white;
+  }
+
+  .title-page {
+    page: first;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1a1a2e;
+    position: relative;
+    padding: 50mm 30mm 40mm 30mm;
+    border-top: 6mm solid #1e3a5f;
+  }
+
+  .title-page .badge {
+    background: #f7f6f3;
+    border: 1px solid #d6d3cc;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15mm;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 5mm;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    color: #1a1a2e;
+  }
+
+  .title-page .subtitle {
+    font-size: 13pt;
+    color: #6b7280;
+    margin-bottom: 12mm;
+    font-weight: 300;
+  }
+
+  .title-page .url {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-bottom: 15mm;
+    padding: 4mm 8mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    background: #faf9f7;
+  }
+
+  .title-page .score-box {
+    background: #faf9f7;
+    border: 2px solid #d6d3cc;
+    border-radius: 12px;
+    padding: 6mm 12mm;
+    margin-bottom: 15mm;
+  }
+
+  .title-page .score-number {
+    font-size: 42pt;
+    font-weight: bold;
+    color: #1e3a5f;
+    line-height: 1;
+  }
+
+  .title-page .score-label {
+    font-size: 10pt;
+    color: #6b7280;
+    margin-top: 2mm;
+  }
+
+  .title-page .meta {
+    font-size: 9pt;
+    color: #6b7280;
+    margin-top: 8mm;
+    padding-top: 5mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .title-page .meta span {
+    margin: 0 8px;
+  }
+
+  .toc-page {
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: #1e3a5f;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #1e3a5f;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    margin: 0;
+    padding: 0.8mm 0;
+  }
+
+  .toc-list a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .toc-list a::after {
+    content: " " leader(dotted) " " target-counter(attr(href), page);
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 11pt;
+    padding-top: 3.5mm;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .toc-note {
+    margin-top: 8mm;
+    font-size: 9pt;
+    color: #64748b;
+  }
+
+  .toc-score {
+    display: inline-block;
+    padding: 0 2mm;
+    border-radius: 10px;
+    font-size: 8pt;
+    line-height: 1.5;
+    font-weight: bold;
+    color: white;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  div.section {
+    page-break-before: always;
+  }
+
+  div.section[data-flow="continue"] {
+    page-break-before: auto;
+    margin-top: 8mm;
+  }
+
+  div.section[data-flow="continue"] > p:last-child {
+    page-break-before: avoid;
+  }
+
+  .section-header {
+    background: #faf9f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 5mm 6mm;
+    margin-bottom: 6mm;
+    page-break-after: avoid;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: #0f172a;
+    margin-bottom: 1mm;
+    string-set: section content();
+  }
+
+  div.section[data-flow="continue"] .section-header {
+    padding: 3mm 6mm;
+    margin-bottom: 4mm;
+  }
+
+  div.section[data-flow="continue"] > table {
+    margin-bottom: 4mm;
+  }
+
+  .section-header .section-score {
+    font-size: 12pt;
+    font-weight: bold;
+    float: right;
+    margin-top: -6mm;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid #d6d3cc;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: #334155;
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: #334155;
+  }
+
+  .highlight {
+    background: #fef3c7;
+    border-left: 3px solid #d4740e;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .critical-box {
+    background: #fef2f2;
+    border-left: 3px solid #c53030;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .success-box {
+    background: #f0fdf4;
+    border-left: 3px solid #2d6a4f;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .critical-box ol, .success-box ol {
+    margin-left: 5mm;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead th {
+    background: #f7f6f3;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 3mm 4mm;
+    text-align: left;
+    border-bottom: 2px solid #d6d3cc;
+    font-size: 9pt;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fdfcfa;
+  }
+
+  tbody tr {
+    page-break-inside: avoid;
+  }
+
+  tbody tr:first-child:not(:last-child) {
+    page-break-after: avoid;
+  }
+
+  tbody tr:last-child:not(:first-child) {
+    page-break-before: avoid;
+  }
+
+  .many-columns thead th, .many-columns tbody td {
+    padding-left: 2mm;
+    padding-right: 2mm;
+  }
+
+  .status-pass {
+    color: #2d6a4f;
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: #c53030;
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: #d4740e;
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  .severity {
+    display: inline-block;
+    padding: 0 1.6mm;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 8pt;
+    line-height: 1.5;
+    font-weight: bold;
+    color: #475569;
+  }
+
+  .severity.critical {
+    background: #c53030;
+    border-color: #c53030;
+    color: white;
+  }
+
+  .severity.high {
+    background: #f0a35e;
+    border-color: #d4740e;
+    color: #1a1a2e;
+  }
+
+  .severity.medium {
+    background: white;
+    border-color: #1e3a5f;
+    color: #1e3a5f;
+  }
+
+  .severity.low {
+    background: white;
+    border-color: #cbd5e1;
+  }
+
+  .severity.info {
+    padding: 0;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  .metric-card {
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  .action-item, .roadmap-phase, .highlight, .critical-box, .success-box {
+    box-decoration-break: clone;
+  }
+
+  .action-item {
+    background: #faf9f7;
+    border-radius: 4px;
+    padding: 3mm 4mm 0 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+    overflow-wrap: anywhere;
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: #fdf2f2;
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: #fdf8ef;
+  }
+
+  .action-item.medium {
+    border-left-color: #1e3a5f;
+    background: #f0f4f8;
+  }
+
+  .action-item.low {
+    border-left-color: #94a3b8;
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item p, .action-item ul {
+    margin-bottom: 1.5mm;
+    widows: 1;
+  }
+
+  .action-item li {
+    margin-bottom: 0.5mm;
+  }
+
+  .action-item > :last-child {
+    margin-bottom: 0;
+    padding-bottom: 3mm;
+  }
+
+  .action-item a {
+    color: #1e3a5f;
+  }
+
+  .action-item a[href^="#finding-"]::after {
+    content: " (страница " target-counter(attr(href), page) ")";
+  }
+
+  .action-item .effort, .roadmap-phase .effort {
+    font-size: 8.5pt;
+    color: #64748b;
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: #1e3a5f; }
+  .priority-low { background: #94a3b8; }
+
+  .code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #d6d3cc;
+    margin: 5mm 0;
+  }
+
+  div.section > .divider:last-child {
+    display: none;
+  }
+
+  .roadmap-phase {
+    background: #faf9f7;
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid #d6d3cc;
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: #1e3a5f;
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+
+  .roadmap-phase .place {
+    display: block;
+    page-break-before: avoid;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  .data-freshness {
+    font-size: 8pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .screen-start {
+    display: none;
+  }
+
+  @media screen {
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+
+    p, li {
+      max-width: 40rem;
+    }
+
+    .title-page {
+      width: auto;
+      height: auto;
+      padding: 1.25rem 0 0;
+      border-top-width: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      justify-content: stretch;
+      align-items: start;
+      text-align: left;
+    }
+
+    .title-page > * {
+      grid-column: 1;
+    }
+
+    .title-page .badge {
+      justify-self: start;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.875rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+    }
+
+    .title-page h1 {
+      margin-bottom: 0.25rem;
+      font-size: 2.125rem;
+      overflow-wrap: anywhere;
+    }
+
+    .title-page .subtitle {
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .title-page .score-box {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      margin: 0;
+      padding: 0.875rem 1.25rem;
+      text-align: center;
+    }
+
+    .title-page .score-number {
+      font-size: 2.75rem;
+    }
+
+    .title-page .score-number span {
+      font-size: 1.25rem !important;
+      color: #64748b !important;
+    }
+
+    .title-page .score-label {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .title-page .meta {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 0.9375rem;
+    }
+
+    .title-page .meta span {
+      margin: 0 1rem 0 0;
+    }
+
+    .screen-start {
+      display: block;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #d6d3cc;
+    }
+
+    .screen-start h2 {
+      margin: 0.75rem 0 0.5rem;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      color: #1e3a5f;
+    }
+
+    .screen-start p {
+      margin-bottom: 0.5rem;
+    }
+
+    .screen-start ol {
+      list-style: none;
+      margin: 0 0 0.75rem;
+    }
+
+    .screen-start li {
+      max-width: none;
+      margin: 0 0 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-left: 4px solid #64748b;
+      border-radius: 4px;
+      background: #faf9f7;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .screen-start li.critical { border-left-color: #c53030; background: #fdf2f2; }
+    .screen-start li.high { border-left-color: #d4740e; background: #fdf8ef; }
+    .screen-start li.medium { border-left-color: #1e3a5f; background: #f0f4f8; }
+
+    .screen-start a {
+      color: #1e3a5f;
+      font-weight: bold;
+    }
+
+    .screen-start .about {
+      display: block;
+      color: #475569;
+      font-size: 0.9375rem;
+    }
+
+    .screen-start .limits {
+      color: #475569;
+      font-size: 0.9375rem;
+    }
+
+    .toc-page, div.section {
+      margin-top: 2.5rem;
+      padding-top: 0 !important;
+    }
+
+    .toc-page h2 {
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      font-size: 1.375rem;
+    }
+
+    .toc-list li {
+      max-width: none;
+      padding: 0.25rem 0;
+    }
+
+    .toc-list a:hover, .toc-list a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .toc-list li.toc-section {
+      padding-top: 0.5rem;
+      font-size: 1.0625rem;
+    }
+
+    .toc-list li.toc-sub {
+      padding-left: 1.25rem;
+      font-size: 0.9375rem;
+    }
+
+    .toc-score {
+      font-size: 0.875rem;
+    }
+
+    .section-header {
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      padding: 0.875rem 1rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .section-header .section-score {
+      float: none;
+      margin: 0.25rem 0 0;
+      font-size: 1.125rem;
+    }
+
+    h3 {
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.375rem;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    ul, ol {
+      margin-left: 1.25rem;
+    }
+
+    .action-item, .roadmap-phase, .highlight, .critical-box, .success-box {
+      margin: 0.75rem 0;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .action-item p, .action-item ul {
+      margin-bottom: 0.5rem;
+    }
+
+    .action-item > :last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .severity {
+      font-size: 0.8125rem;
+      padding: 0 0.5rem;
+    }
+
+    div.section[data-flow="continue"] > p:last-child {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h2:target, h3:target {
+      scroll-margin-top: 1rem;
+    }
+
+    .action-item:target {
+      outline: 2px solid #1e3a5f;
+      outline-offset: 2px;
+    }
+
+    .roadmap-phase ul {
+      margin: 0.5rem 0 0 1.25rem;
+    }
+
+    .roadmap-phase li {
+      font-size: 1rem;
+    }
+
+    .action-item .effort, .roadmap-phase .place, .priority-tag, .chart-caption, .data-freshness {
+      font-size: 0.875rem;
+    }
+
+    code, pre, .code-block {
+      font-size: 0.875rem !important;
+      overflow-wrap: anywhere;
+    }
+
+    div.section > p[style] {
+      color: #64748b !important;
+      font-size: 0.875rem !important;
+    }
+
+    .table-scroll {
+      max-width: 100%;
+      margin: 0.75rem 0 1.25rem;
+      overflow-x: auto;
+    }
+
+    .table-scroll table {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+
+    .table-scroll thead th {
+      padding: 0.5rem 0.625rem;
+      font-size: 0.9375rem;
+    }
+
+    .table-scroll tbody td {
+      max-width: 22rem;
+      padding: 0.5rem 0.625rem;
+      font-size: 0.9375rem !important;
+      word-break: normal !important;
+      overflow-wrap: break-word;
+    }
+
+    .metric-card {
+      height: 100%;
+      margin: 0;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .metric-card .value {
+      font-size: 1.5rem;
+    }
+
+    .metric-card .label {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+    }
+
+    .chart-container img, .chart-half img {
+      max-height: none;
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .title-page {
+      display: block;
+      padding-top: 0.875rem;
+    }
+
+    .title-page .badge {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .title-page h1 {
+      font-size: 1.625rem;
+    }
+
+    .title-page .score-box {
+      display: flex;
+      align-items: baseline;
+      gap: 0.625rem;
+      width: fit-content;
+      margin: 0.5rem 0;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .title-page .score-number {
+      font-size: 1.875rem;
+    }
+
+    .title-page .score-label {
+      margin: 0;
+    }
+
+    .two-col, .four-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .four-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col .col, .four-col .col {
+      display: block;
+      padding: 0;
+    }
+
+    .chart-container img {
+      width: 100% !important;
+    }
+
+    .chart-half {
+      display: block;
+      width: 100%;
+    }
+
+    .table-scroll table {
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .table-scroll thead th, .table-scroll tbody td {
+      max-width: 10rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="sample-bar"><span><b>Пример отчёта.</b> Это тестовый сайт с намеренными ошибками, его адреса не открываются.</span><a href="https://github.com/Fahrad20/Searchwright/blob/main/README.ru.md#заказать-аудит">Заказать аудит</a><a href="../" hreflang="en" lang="en">English</a></div>
+<main>
+
+<div class="title-page">
+  <div class="badge">Полный SEO-аудит</div>
+  <h1>test-site.example</h1>
+  <div class="subtitle">Подготовлено Searchwright</div>
+  <div class="score-box">
+    <div class="score-number">75<span style="font-size: 20pt; color: #94a3b8;">/100</span></div>
+    <div class="score-label">Оценка SEO</div>
+  </div>
+  <div class="meta">
+    <span>26 декабря 2026 г.</span>
+    <span>Полный аудит</span>
+  </div>
+</div>
+
+<div class="screen-start">
+  <p>Прочитано страниц: 132, известно адресов: 142.</p>
+  <h2>Главные проблемы</h2>
+  <ol>
+    <li class="critical"><a href="#finding-1">Noindex в meta robots</a><span class="about">Критично &middot; Адресов с проблемой: 2 из 132 проверенных.</span></li>
+    <li class="critical"><a href="#finding-2">Noindex в X-Robots-Tag</a><span class="about">Критично &middot; Адресов с проблемой: 1 из 132 проверенных.</span></li>
+    <li class="high"><a href="#finding-6">Canonical вне head</a><span class="about">Высокая &middot; Адресов с проблемой: 1 из 132 проверенных.</span></li>
+  </ol>
+  <p><strong>Все находки: 90</strong> (Критично: 2 &middot; Высокая: 11 &middot; Средняя: 42 &middot; Низкая: 27 &middot; Инфо: 8)</p>
+  <p class="limits">Закрыто в robots.txt и не прочитано: 1. Нет пригодного ответа (таймаут, 429 или 5xx): 1. Проверок не запускалось: 37. Без оценки: Скорость (CWV). Только движок аудита: агенты находок не добавляли.</p>
+</div>
+
+<div class="toc-page">
+  <h2>Содержание</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><a href="#section-1">1. Краткие итоги</a></li>
+    <li class="toc-sub"><a href="#section-1-1">С чего начать</a></li>
+    <li class="toc-section"><a href="#section-2">2. Категории аудита</a></li>
+    <li class="toc-sub"><a href="#section-2-1">2.1 Техническое SEO <span class="toc-score score-bad">20</span></a></li>
+    <li class="toc-sub"><a href="#section-2-2">2.2 Качество содержания <span class="toc-score score-good">93</span></a></li>
+    <li class="toc-sub"><a href="#section-2-3">2.3 SEO страниц <span class="toc-score score-good">85</span></a></li>
+    <li class="toc-sub"><a href="#section-2-4">2.4 Микроразметка <span class="toc-score score-good">98</span></a></li>
+    <li class="toc-sub"><a href="#section-2-5">2.5 Изображения <span class="toc-score score-good">97</span></a></li>
+    <li class="toc-sub"><a href="#section-2-6">2.6 Внутренний ссылочный вес</a></li>
+    <li class="toc-sub"><a href="#section-2-7">2.7 Шаблоны адресов</a></li>
+    <li class="toc-sub"><a href="#section-2-8">2.8 Варианты одного адреса</a></li>
+    <li class="toc-sub"><a href="#section-2-9">2.9 Адреса с параметрами</a></li>
+    <li class="toc-sub"><a href="#section-2-10">2.10 До и после JavaScript</a></li>
+    <li class="toc-section"><a href="#section-3">3. План действий</a></li>
+    <li class="toc-section"><a href="#section-4">4. Источники данных и методика</a></li>
+  </ul>
+</div>
+
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-1">1. Краткие итоги</h2>
+  </div>
+
+  <p>Отчёт от 26 декабря 2026 г.: полный SEO-аудит сайта <strong>test-site.example</strong>. Измерено: Техническое SEO, Качество содержания, SEO страниц, Микроразметка, Готовность к ИИ-поиску, Изображения.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">75/100</div>
+        <div class="label">Оценка SEO</div>
+      </div>
+
+    </div>
+  </div>
+
+  <h3 id="section-1-1">С чего начать</h3>
+  <p>Прочитано страниц: 132, известно адресов: 142. Закрыто в robots.txt и не прочитано: 1. Нет пригодного ответа (таймаут, 429 или 5xx): 1. Проверок не запускалось: 37. Без оценки: Скорость (CWV). Только движок аудита: агенты находок не добавляли.</p>
+  <div class="action-item critical">
+    <h4>Noindex в meta robots <span class="severity critical">Критично</span></h4>
+    <p>Метатег robots просит поисковые системы не индексировать страницу. Убедитесь, что так и задумано. Адресов с проблемой: 2 из 132 проверенных. Общей причины не видно: у каждого адреса она может быть своя.</p>
+    <p>Почему здесь: важные страницы не могут попасть в поиск: /defects/noindex-in-sitemap/ (есть в sitemap); 2 адреса; правка на каждом адресе.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code></li>
+      <li><code>/defects/noindex/</code></li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите noindex из meta robots, если страница должна быть в поиске.</p>
+    <p><a href="#finding-1">Находка 1: адреса, доказательства и решение</a></p>
+  </div>
+  <div class="action-item critical">
+    <h4>Noindex в X-Robots-Tag <span class="severity critical">Критично</span></h4>
+    <p>Заголовок ответа X-Robots-Tag просит поисковые системы не индексировать страницу. Убедитесь, что так и задумано. Адресов с проблемой: 1 из 132 проверенных.</p>
+    <p>Почему здесь: 1 адрес; скорее всего, хватит одной правки.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-header/</code></li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Перестаньте отдавать noindex в заголовке X-Robots-Tag, если страница должна быть в поиске.</p>
+    <p><a href="#finding-2">Находка 2: адреса, доказательства и решение</a></p>
+  </div>
+  <div class="action-item high">
+    <h4>Canonical вне head <span class="severity high">Высокая</span></h4>
+    <p>Ссылка canonical стоит после конца head, в теле страницы. Google принимает rel=canonical только внутри head, так что для Google у страницы нет canonical. Так пишет фреймворк с потоковыми метаданными (Next.js) для браузеров и для роботов, которых он не узнал. Адресов с проблемой: 1 из 132 проверенных.</p>
+    <p>Почему здесь: 1 адрес; скорее всего, хватит одной правки.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code></li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Выводите canonical внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent.</p>
+    <p><a href="#finding-6">Находка 6: адреса, доказательства и решение</a></p>
+  </div>
+  <p><strong>Все находки: 90</strong> (Критично: 2 &middot; Высокая: 11 &middot; Средняя: 42 &middot; Низкая: 27 &middot; Инфо: 8)</p>
+
+  <div class="success-box">
+    <strong>Быстрые победы:</strong>
+    <ol>
+      <li>Canonical вне head: Выводите canonical внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent.</li>
+      <li>Canonical на страницу, которая не загружается: Укажите в canonical адрес, который отвечает 200.</li>
+      <li>Нет title: Добавьте элемент title, который называет страницу словами, какими её ищут.</li>
+      <li>Повторяющиеся title: Дайте каждой странице свой title.</li>
+      <li>Нет H1: Добавьте один H1, который называет страницу.</li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-2">2. Категории аудита</h2>
+  </div>
+
+  <p><strong>Как считается оценка:</strong> Каждая категория начинается со 100. Находка вычитает штраф своей важности, умноженный на квадратный корень из доли затронутых страниц. Оценка SEO это взвешенное среднее измеренных категорий; критичная находка ограничивает её значением 100 минус процент затронутых ею страниц.</p>
+  <p><strong>Без оценки:</strong> Скорость (CWV) (10%). Ни одна проверка этих категорий не запускалась, поэтому они не влияют на оценку.</p>
+  <h3 id="section-2-1" data-score="20">2.1 Техническое SEO</h3>
+  <p><strong>Оценка:</strong> <span class="status-fail">20/100</span> (проверок: 68)</p>
+  <h4>Что работает</h4>
+  <ul>
+    <li>Проверок без находок: 10 из 68.</li>
+  </ul>
+  <h4>Находки</h4>
+  <div class="action-item critical" id="finding-1">
+    <h4>Noindex в meta robots <span class="severity critical">Критично</span></h4>
+    <p>Метатег robots просит поисковые системы не индексировать страницу. Убедитесь, что так и задумано.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code>: meta robots: noindex</li>
+      <li><code>/defects/noindex/</code>: meta robots: noindex, follow</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите noindex из meta robots, если страница должна быть в поиске.</p>
+  </div>
+  <div class="action-item critical" id="finding-2">
+    <h4>Noindex в X-Robots-Tag <span class="severity critical">Критично</span></h4>
+    <p>Заголовок ответа X-Robots-Tag просит поисковые системы не индексировать страницу. Убедитесь, что так и задумано.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-header/</code>: X-Robots-Tag: noindex</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Перестаньте отдавать noindex в заголовке X-Robots-Tag, если страница должна быть в поиске.</p>
+  </div>
+  <div class="action-item high" id="finding-3">
+    <h4>Canonical указывает на другую страницу <span class="severity high">Высокая</span></h4>
+    <p>Canonical называет другой адрес, то есть страница просит поисковые системы индексировать вместо неё тот адрес. Убедитесь, что так и задумано.</p>
+    <p><strong>Затронуто:</strong> 4 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/coffee/ethiopia-yirgacheffe/sample-pack/</code>: canonical http://test-site.example/coffee/ethiopia-yirgacheffe/, страница http://test-site.example/coffee/ethiopia-yirgacheffe/sample... (одна лишь разница в слеше в конце не считается)</li>
+      <li><code>/defects/canonical-chain/</code>: canonical http://test-site.example/coffee/ethiopia-yirgacheffe/sample..., страница http://test-site.example/defects/canonical-chain/ (одна лишь разница в слеше в конце не считается)</li>
+      <li><code>/defects/canonical-to-broken/</code>: canonical http://test-site.example/gone/, страница http://test-site.example/defects/canonical-to-broken/ (одна лишь разница в слеше в конце не считается)</li>
+      <li><code>/defects/canonical-to-redirect/</code>: canonical http://test-site.example/old-coffee/, страница http://test-site.example/defects/canonical-to-redirect/ (одна лишь разница в слеше в конце не считается)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в canonical эту страницу или подтвердите, что индексировать нужно другой адрес.</p>
+  </div>
+  <div class="action-item high" id="finding-4">
+    <h4>Битые внутренние ссылки <span class="severity high">Высокая</span></h4>
+    <p>Внутренние ссылки ведут на адреса, которые не загружаются: отвечают ошибкой или перенаправляют без конца. Посетители и роботы попадают в тупик.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-links/</code>: 2 ссылки: /api/status (HTTP 500), /guides/burr-grinders/ (HTTP 404)</li>
+      <li><code>/defects/redirect-loop/</code>: 1 ссылка: /loop/a (зацикленный редирект)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Направьте каждую ссылку на страницу, которая отвечает 200, или уберите её.</p>
+  </div>
+  <div class="action-item high" id="finding-5">
+    <h4>Редирект скриптом <span class="severity high">Высокая</span></h4>
+    <p>Страница отвечает 200, а потом скрипт отправляет посетителя на другой адрес (redirect() в Next.js во время потоковой отдачи). Google увидит редирект, только если отрисовка удалась, а роботы без JavaScript не увидят никогда.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-loop/</code>: редирект Next.js на http://test-site.example/defects/canonical-loop/contacts/ (задуман код 307, отдан 200)</li>
+      <li><code>/defects/javascript-redirect/</code>: редирект Next.js на http://test-site.example/coffee/ (задуман код 307, отдан 200)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Перенаправляйте на сервере кодом 301 или 308, например правилами редиректов фреймворка или в middleware, до начала потоковой отдачи страницы.</p>
+  </div>
+  <div class="action-item high" id="finding-6">
+    <h4>Canonical вне head <span class="severity high">Высокая</span></h4>
+    <p>Ссылка canonical стоит после конца head, в теле страницы. Google принимает rel=canonical только внутри head, так что для Google у страницы нет canonical. Так пишет фреймворк с потоковыми метаданными (Next.js) для браузеров и для роботов, которых он не узнал.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code>: canonical на байте 2787, head кончается на байте 375</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Выводите canonical внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent.</p>
+  </div>
+  <div class="action-item high" id="finding-7">
+    <h4>Canonical с редиректом обратно <span class="severity high">Высокая</span></h4>
+    <p>Canonical называет адрес, который по HTTP или скриптом перенаправляет обратно на эту страницу. Ни один адрес не отвечает 200 без перехода дальше, так что поисковым системам нечего индексировать для этого содержимого.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-loop/contacts/</code>: canonical /defects/canonical-loop/ ведёт обратно на эту страницу: /defects/canonical-loop/ -&gt; /defects/canonical-loop/contacts/ (скриптом)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Выберите один адрес для этого содержимого: пусть он отвечает 200, второй адрес перенаправьте на него на сервере кодом 301 или 308, и укажите его в canonical обеих страниц.</p>
+  </div>
+  <div class="action-item high" id="finding-8">
+    <h4>Canonical на страницу, которая не загружается <span class="severity high">Высокая</span></h4>
+    <p>Canonical называет адрес, который не загружается, то есть страница просит поисковые системы не индексировать ничего.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-to-broken/</code>: canonical /gone/ отвечает HTTP 404</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в canonical адрес, который отвечает 200.</p>
+  </div>
+  <div class="action-item high" id="finding-9">
+    <h4>HTML больше 2 МБ <span class="severity high">Высокая</span></h4>
+    <p>HTML больше 2 МБ. Googlebot читает только первые 2 МБ HTML-файла, считая до сжатия, поэтому содержимое после этой границы для индексации не учитывается.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/html-over-2mb/</code>: 2052938 байт HTML</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Вынесите встроенные скрипты, стили и данные из HTML-документа.</p>
+  </div>
+  <div class="action-item high" id="finding-10">
+    <h4>Зацикленный редирект <span class="severity high">Высокая</span></h4>
+    <p>Редиректы возвращают на уже пройденный адрес, поэтому страница так и не загружается.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/loop/a</code>: /loop/a -&gt; /loop/b -&gt; /loop/a</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Разорвите цикл: пусть один адрес отвечает 200, а остальные перенаправляются на него.</p>
+  </div>
+  <div class="action-item high" id="finding-11">
+    <h4>Фреймы <span class="severity high">Высокая</span></h4>
+    <p>Страница использует фреймы. Поисковым системам трудно отнести содержимое фреймов к этому адресу.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: 3 элемента frameset или frame</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Замените frameset одним HTML-документом.</p>
+  </div>
+  <div class="action-item medium" id="finding-14">
+    <h4>Битые скрипты или стили <span class="severity medium">Средняя</span></h4>
+    <p>Скриптов или файлов стилей страницы нет: сервер отвечает 404 или 410. Страница показывается без того, что они добавляют (сетка, меню, форма), и посетителям, и поисковым системам, которые её отрисовывают. Файлы с любым другим ответом (403, 429, нет ответа) не считаются.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-script/</code>: 1 файл: /static/gone/menu.js (HTTP 404)</li>
+      <li><code>/defects/broken-stylesheet/</code>: 1 файл: /static/gone/theme.css (HTTP 404)</li>
+    </ul>
+    <p><strong>Доказательство:</strong> не найдено: 2 файла: /static/gone/menu.js (HTTP 404) на 1 странице, /static/gone/theme.css (HTTP 404) на 1 странице</p>
+    <p><strong>Рекомендация:</strong> Верните каждый файл на его адрес, укажите в теге файл текущей сборки или уберите тег.</p>
+  </div>
+  <div class="action-item medium" id="finding-15">
+    <h4>Адрес с параметрами <span class="severity medium">Средняя</span></h4>
+    <p>В адресе есть параметры запроса, кроме параметров отслеживания. Параметры могут создавать дубли одной и той же страницы.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/url-parameters/?color=red</code>: параметры: color (параметры отслеживания не учитываются)</li>
+      <li><code>/shop/beans/?roast=dark</code>: параметры: roast (параметры отслеживания не учитываются)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Ссылайтесь на чистый адрес и укажите его в canonical.</p>
+  </div>
+  <div class="action-item medium" id="finding-16">
+    <h4>Цепочка canonical <span class="severity medium">Средняя</span></h4>
+    <p>Canonical называет страницу, чей собственный canonical указывает куда-то ещё. Поисковые системы могут не учесть canonical, который не ведёт на конечный адрес.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-chain/</code>: canonical ведёт на /coffee/ethiopia-yirgacheffe/sample-pack/, а у неё свой canonical: /coffee/ethiopia-yirgacheffe/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в canonical страницу, которая сама каноническая.</p>
+  </div>
+  <div class="action-item medium" id="finding-17">
+    <h4>Canonical на редирект <span class="severity medium">Средняя</span></h4>
+    <p>Canonical называет адрес с редиректом. Укажите конечный адрес, чтобы сигнал был однозначным.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-to-redirect/</code>: canonical /old-coffee/ перенаправляет на /coffee/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в canonical конечный адрес.</p>
+  </div>
+  <div class="action-item medium" id="finding-18">
+    <h4>Кодировки противоречат друг другу <span class="severity medium">Средняя</span></h4>
+    <p>Заголовок ответа Content-Type и метатег указывают разные кодировки символов.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/charset-mismatch/</code>: meta charset utf-8, в заголовке Content-Type charset iso-8859-1</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите одну и ту же кодировку в заголовке Content-Type и в meta.</p>
+  </div>
+  <div class="action-item medium" id="finding-19">
+    <h4>Clean-param склеивает страницы с разным содержимым <span class="severity medium">Средняя</span></h4>
+    <p>Правило Clean-param велит Яндексу отбросить параметр запроса, но адрес с параметром показывает другую страницу (другой title, H1 или язык, другие карточки или другой основной текст), чем адрес без него. Яндекс считает их одним адресом, поэтому страница, на которую ведёт параметр, может выпасть из поиска Яндекса.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/shop/beans/?roast=dark</code>: Clean-param: roast /shop/ отбрасывает roast: Яндекс читает этот адрес как /shop/beans/, но у страниц разный title (&quot;Dark roast beans notes by Northern Roast&quot;, &quot;Coffee beans notes by Northern Roast&quot;)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите параметр из правила Clean-param или сузьте его префикс пути, чтобы Яндекс оставил адреса с разным содержимым.</p>
+  </div>
+  <div class="action-item medium" id="finding-20">
+    <h4>Первое изображение грузится лениво <span class="severity medium">Средняя</span></h4>
+    <p>Первое изображение в основном содержании загружается лениво (loading=lazy). Часто именно оно самый крупный элемент первого экрана, и ленивая загрузка его задерживает.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/first-image-lazy/</code>: loading=lazy у /static/roaster.svg</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите loading=&quot;lazy&quot; у первого изображения основного содержания.</p>
+  </div>
+  <div class="action-item medium" id="finding-21">
+    <h4>Ссылка hreflang на страницу вне индекса <span class="severity medium">Средняя</span></h4>
+    <p>Страница называет языковую версию по адресу, который перенаправляет, не загружается, закрыт для поисковых роботов в robots.txt, просит не индексировать его или называет canonical другую страницу. Поисковые системы индексируют и показывают не этот адрес, поэтому версия связана через адрес, который они отбрасывают, и обратную ссылку там подтвердить нельзя.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-to-redirect/</code>: 1 версия: de -&gt; /old-coffee/ (перенаправляет на /coffee/)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в ссылке hreflang конечный индексируемый канонический адрес этой языковой версии.</p>
+  </div>
+  <div class="action-item medium" id="finding-22">
+    <h4>Один код hreflang для нескольких адресов <span class="severity medium">Средняя</span></h4>
+    <p>Один код hreflang на странице указан для нескольких адресов, поэтому поисковые системы не могут понять, какая версия предназначена для этого языка и региона.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-duplicate-code/</code>: en: 2 разных адреса</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Оставьте у каждого языка и региона один адрес на странице: удалите лишние ссылки или исправьте их коды.</p>
+  </div>
+  <div class="action-item medium" id="finding-23">
+    <h4>Код hreflang, который поисковики не читают <span class="severity medium">Средняя</span></h4>
+    <p>Значение hreflang не является кодом, который читает Google: двухбуквенный код языка ISO 639-1, затем по желанию код письменности ISO 15924 и код страны ISO 3166-1, или x-default. Частые ошибки: код страны вместо кода языка («kz», «ua») и регион, который не является страной («UK», «EU», «419»). Ссылку, которую не удаётся прочитать, поисковые системы пропускают.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/код-страны/</code>: «kz» это код страны, а не языка: язык, вероятно, «kk» («kk-KZ» для него в этой стране)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Пишите каждое значение hreflang как двухбуквенный код языка ISO 639-1, после него при необходимости код письменности ISO 15924 и код страны ISO 3166-1 (kk-KZ, en-GB, zh-Hant-TW), или x-default.</p>
+  </div>
+  <div class="action-item medium" id="finding-24">
+    <h4>Hreflang без ссылки на себя <span class="severity medium">Средняя</span></h4>
+    <p>На странице есть ссылки hreflang, но ни одна не указывает на саму страницу. Набор hreflang должен включать ссылку на себя.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-missing-self/</code>: 1 ссылка hreflang (ru), ни одна не указывает на http://test-site.example/defects/hreflang-missing-self/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте ссылку hreflang на саму страницу.</p>
+  </div>
+  <div class="action-item medium" id="finding-25">
+    <h4>Ссылка hreflang без обратной ссылки <span class="severity medium">Средняя</span></h4>
+    <p>Страница называет другую страницу своей языковой версией, а та не называет её в ответ. Google не учитывает ссылки hreflang, не подтверждённые с обеих сторон, поэтому ни одна страница не показывается как версия другой.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-no-return/</code>: 1 версия не ссылается на эту страницу в ответ: ru -&gt; /ru/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Сделайте так, чтобы каждая страница языкового набора называла все остальные и саму себя теми же адресами, или уберите ссылку на страницу, которая не является версией этой.</p>
+  </div>
+  <div class="action-item medium" id="finding-26">
+    <h4>Незакодированные пути ссылок на странице в устаревшей кодировке <span class="severity medium">Средняя</span></h4>
+    <p>Страница не в UTF-8, и часть её ссылок пишет буквы вне ASCII в пути как есть. Браузеры запрашивают такой путь в UTF-8, а Яндекс пишет, что его робот хранит ссылку в кодировке страницы, на которой она стоит, поэтому Яндекс может прийти на адрес, на который сайт не отвечает.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/кодировка-ссылок/</code>: страница в windows-1251, 2 ссылки с буквами вне ASCII в пути: /ru/кофе/, /ru/обжарка/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Запишите такие пути в процентной кодировке UTF-8 (/%D0%BA%D0%BE%D1%84%D0%B5/ для /кофе/) или отдавайте страницы в UTF-8.</p>
+  </div>
+  <div class="action-item medium" id="finding-27">
+    <h4>Редирект через meta refresh <span class="severity medium">Средняя</span></h4>
+    <p>Страница перенаправляет через meta refresh. Google по нему переходит, но серверный редирект 301 или 308 надёжнее.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/meta-refresh/</code>: content=&quot;0; url=/coffee/&quot;</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Замените meta refresh серверным редиректом 301 или 308.</p>
+  </div>
+  <div class="action-item medium" id="finding-28">
+    <h4>Зеркала адреса отдают одну и ту же страницу <span class="severity medium">Средняя</span></h4>
+    <p>Другая форма адреса страницы (со слешем в конце или без, с www или без, по http или https) отвечает той же страницей, а не перенаправляет на неё. Поисковые системы получают два адреса одной страницы и сами выбирают, какой показывать.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/gift-cards/</code>: /gift-cards (вариант со слешем в конце или без) отвечает HTTP 200 с теми же title и H1, и его canonical указывает на него самого</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Перенаправляйте все остальные формы адреса на страницу редиректом 301 с сохранением пути и параметров, в правиле сервера или фреймворка, которое отдаёт обе.</p>
+  </div>
+  <div class="action-item medium" id="finding-29">
+    <h4>Зеркала адреса перенаправляют не туда <span class="severity medium">Средняя</span></h4>
+    <p>Другая форма адреса страницы (со слешем в конце или без, с www или без, по http или https) перенаправляет, но не на эту страницу: ссылки на эту форму ведут в другое место или никуда.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/workshops/</code>: /workshops (вариант со слешем в конце или без) перенаправляет на / (HTTP 200)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Пусть правило редиректа сохраняет путь и параметры, чтобы каждая форма адреса попадала на ту же страницу одним редиректом 301.</p>
+  </div>
+  <div class="action-item medium" id="finding-30">
+    <h4>Нет canonical <span class="severity medium">Средняя</span></h4>
+    <p>На странице нет ссылки canonical. Тогда предпочтительный адрес поисковые системы выбирают сами.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-canonical/</code>: нет link rel=canonical с атрибутом href</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте canonical на саму страницу с её абсолютным адресом.</p>
+  </div>
+  <div class="action-item medium" id="finding-31">
+    <h4>Не указана кодировка <span class="severity medium">Средняя</span></h4>
+    <p>Для документа не указана кодировка символов.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-charset/</code>: нет meta charset и нет charset в заголовке Content-Type</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите кодировку в &lt;meta charset=&quot;utf-8&quot;&gt; или в заголовке Content-Type.</p>
+  </div>
+  <div class="action-item medium" id="finding-32">
+    <h4>Нет viewport <span class="severity medium">Средняя</span></h4>
+    <p>На странице нет метатега viewport, поэтому телефоны показывают её уменьшенной.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-viewport/</code>: нет meta viewport</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;.</p>
+  </div>
+  <div class="action-item medium" id="finding-33">
+    <h4>Nofollow на всю страницу <span class="severity medium">Средняя</span></h4>
+    <p>Страница просит поисковые системы не переходить ни по одной из её ссылок. Убедитесь, что так и задумано.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/nofollow/</code>: meta robots: index, nofollow</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите nofollow из правила robots страницы, если не все ссылки на ней нужно закрыть.</p>
+  </div>
+  <div class="action-item medium" id="finding-34">
+    <h4>Страницы-сироты <span class="severity medium">Средняя</span></h4>
+    <p>Страница есть в sitemap, но ни один путь по внутренним ссылкам не ведёт к ней от стартовой страницы.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/landing/spring-sale/</code>: есть в sitemap, но ни один путь по внутренним ссылкам к ней не ведёт</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Поставьте на страницу ссылку со связанной страницы или уберите её из sitemap.</p>
+  </div>
+  <div class="action-item medium" id="finding-35">
+    <h4>Цепочка редиректов <span class="severity medium">Средняя</span></h4>
+    <p>Адрес перенаправляет больше одного раза, прежде чем дойти до страницы. Каждый лишний шаг замедляет переход, а робот может не дойти до конца длинной цепочки.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/old/a</code>: 3 редиректа: /old/a -&gt; /old/b -&gt; /old/c -&gt; /coffee/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Перенаправляйте первый адрес сразу на конечный.</p>
+  </div>
+  <div class="action-item medium" id="finding-36">
+    <h4>Группа робота в robots.txt теряет общие правила <span class="severity medium">Средняя</span></h4>
+    <p>robots.txt даёт поисковому роботу собственную группу, и в ней нет правил Disallow из группы *. Робот со своей группой полностью игнорирует группу * (робот Яндекса читает свою группу, иначе группу Yandex, иначе *), поэтому адреса, которые закрывают эти правила, для него остаются открытыми.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: YandexBot читает группу User-agent: Yandex, в которой нет 3 правил группы *: Disallow: /private/, Disallow: /ru/черновики/, Disallow: /members/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Скопируйте каждое правило Disallow, которое должно действовать для всех роботов, в каждую группу отдельного робота или уберите эту группу.</p>
+  </div>
+  <div class="action-item medium" id="finding-37">
+    <h4>В sitemap есть страницы с noindex <span class="severity medium">Средняя</span></h4>
+    <p>В sitemap указана страница, которая просит её не индексировать. Эти два сигнала противоречат друг другу.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code>: noindex в meta robots или в заголовке X-Robots-Tag</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите страницу из sitemap или снимите с неё noindex.</p>
+  </div>
+  <div class="action-item medium" id="finding-38">
+    <h4>В sitemap есть адреса, которые не отвечают 200 <span class="severity medium">Средняя</span></h4>
+    <p>В sitemap указан адрес, который перенаправляет или не загружается. В sitemap должны быть только адреса для индексации.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/old-coffee/</code>: HTTP 301, перенаправляет на /coffee/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Оставьте в sitemap только адреса, которые отвечают 200.</p>
+  </div>
+  <div class="action-item low" id="finding-56">
+    <h4>Устаревшие теги HTML <span class="severity low">Низкая</span></h4>
+    <p>Страница использует устаревшие теги HTML, например center или font.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/deprecated-tags/</code>: &lt;center&gt;, &lt;font&gt;</li>
+      <li><code>/defects/frames/</code>: &lt;frame&gt;, &lt;frameset&gt;</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Замените устаревшие теги современным HTML и CSS.</p>
+  </div>
+  <div class="action-item low" id="finding-57">
+    <h4>Внутренние ссылки на редиректы <span class="severity low">Низкая</span></h4>
+    <p>Внутренние ссылки указывают на адреса с редиректом. Каждая такая ссылка стоит посетителям и роботам лишнего запроса.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/link-to-redirect/</code>: 1 ссылка: /old-coffee/ перенаправляет на /coffee/</li>
+      <li><code>/defects/redirect-chain/</code>: 1 ссылка: /old/a перенаправляет на /coffee/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Ссылайтесь сразу на конечный адрес.</p>
+  </div>
+  <div class="action-item low" id="finding-58">
+    <h4>Глубокая вложенность DOM <span class="severity low">Низкая</span></h4>
+    <p>DOM вложен глубже 32 уровней, это замедляет отрисовку (рекомендация Lighthouse).</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/deep-dom/</code>: 43 уровня вложенности</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Упростите разметку: уберите обёртки, которые ничего не значат.</p>
+  </div>
+  <div class="action-item low" id="finding-59">
+    <h4>Страницы глубоко в структуре сайта <span class="severity low">Низкая</span></h4>
+    <p>Страница дальше 3 кликов от стартовой, поэтому посетителям и роботам нужно много шагов, чтобы до неё добраться. Это эвристика структуры сайта, а не правило поисковых систем.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/archive/2023/harvest/lot-notes/</code>: 4 клика от стартовой страницы</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Поставьте на страницу ссылку с раздела ближе к главной.</p>
+  </div>
+  <div class="action-item low" id="finding-60">
+    <h4>В наборе hreflang нет x-default <span class="severity low">Низкая</span></h4>
+    <p>Страница называет версии для двух и более языков или регионов, но не называет x-default, версию для посетителей, которым не подходит ни одна из них. Google рекомендует x-default, но не требует его.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-missing-x-default/</code>: 2 версии (de, en), нет x-default</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте на каждую страницу набора ссылку hreflang x-default на версию для посетителей, чей язык не подошёл ни к одной версии: обычно это страница выбора языка или основная версия.</p>
+  </div>
+  <div class="action-item low" id="finding-61">
+    <h4>Ссылки на адреса, закрытые в robots.txt <span class="severity low">Низкая</span></h4>
+    <p>Внутренние ссылки указывают на адреса, закрытые в robots.txt, поэтому роботы не могут по ним перейти.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/link-to-blocked/</code>: 1 ссылка: /private/report/ (закрыт для searchwright, googlebot)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите ссылку или откройте адрес в robots.txt, если его нужно обходить.</p>
+  </div>
+  <div class="action-item low" id="finding-62">
+    <h4>Зеркала адреса перенаправляют временным редиректом <span class="severity low">Низкая</span></h4>
+    <p>Другая форма адреса страницы (со слешем в конце или без, с www или без, по http или https) приводит на страницу временным редиректом (302, 303 или 307). Зеркало это постоянный второй адрес: Яндекс просит 301, если редирект постоянный, а Google считает временный редирект более слабым сигналом того, какой адрес показывать.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/tasting-room/</code>: /tasting-room (вариант со слешем в конце или без) приводит на страницу временным редиректом HTTP 302</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Замените редирект с каждой другой формы адреса постоянным (301 или 308) с сохранением пути и параметров.</p>
+  </div>
+  <div class="action-item low" id="finding-63">
+    <h4>Нет doctype <span class="severity low">Низкая</span></h4>
+    <p>Документ не начинается с объявления doctype html, поэтому браузеры переходят в режим совместимости (quirks mode).</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-doctype/</code>: документ начинается с: &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;u</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Начните документ с &lt;!doctype html&gt;.</p>
+  </div>
+  <div class="action-item low" id="finding-64">
+    <h4>Страниц нет в sitemap <span class="severity low">Низкая</span></h4>
+    <p>Индексируемой страницы, до которой доходят внутренние ссылки, нет в sitemap.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/not-in-sitemap/</code>: индексируемая, 2 клика от стартовой страницы, нет ни в одном прочитанном sitemap</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте страницу в sitemap.</p>
+  </div>
+  <div class="action-item low" id="finding-65">
+    <h4>Правило Clean-param, которое Яндекс не может прочитать <span class="severity low">Низкая</span></h4>
+    <p>Строка Clean-param нарушает синтаксис, описанный Яндексом: имена параметров через амперсанд, затем необязательный префикс пути из символов A-Z, a-z, 0-9 и . - / * _, всё правило не длиннее 500 символов. Яндекс не может применить такое правило, и дубли адресов, которые оно должно было склеить, остаются раздельными.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 1 правило: Clean-param: ref /promo?id (в префиксе пути символы, которые Яндекс там не допускает: ?)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Запишите правило как Clean-param: name1&amp;name2 /path-prefix, где префикс содержит только A-Z, a-z, 0-9 и . - / * _.</p>
+  </div>
+  <div class="action-item low" id="finding-66">
+    <h4>Правило robots.txt со слэшем не закрывает страницу <span class="severity low">Низкая</span></h4>
+    <p>Правило Disallow в robots.txt кончается слэшем: оно закрывает папку и всё, что ниже, но не адрес без слэша, а тот отвечает 200 и может попасть в индекс. Правило сравнивается с началом пути, поэтому /page/ не совпадает с /page. Если хотели закрыть саму страницу, пишите правило без слэша или с $, чтобы закрыть только этот адрес.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/members</code>: Disallow: /members/ (User-agent: *) не совпадает с /members, который отвечает 200 и может попасть в индекс</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Если страницу хотели закрыть, напишите правило без слэша в конце (Disallow: /page) или с $ (Disallow: /page$), чтобы закрыть только этот адрес.</p>
+  </div>
+  <div class="action-item low" id="finding-67">
+    <h4>Кириллица в robots.txt <span class="severity low">Низкая</span></h4>
+    <p>В robots.txt есть кириллица вне комментариев, а Яндекс её в этом файле не допускает. Пишите пути в percent-encoding, а имена доменов в punycode.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 1 строка: Disallow: /ru/черновики/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Запишите каждый путь в процентной кодировке, а каждое доменное имя в punycode.</p>
+  </div>
+  <div class="action-item low" id="finding-68">
+    <h4>Двойной слеш в адресе <span class="severity low">Низкая</span></h4>
+    <p>В пути адреса есть двойной слеш, из-за которого часто появляются случайные дубли адресов.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects//double-slash/</code>: путь /defects//double-slash/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Ссылайтесь на адрес с одинарными слешами и перенаправляйте другую форму.</p>
+  </div>
+  <div class="action-item low" id="finding-69">
+    <h4>Латинские и кириллические буквы в одном слове адреса <span class="severity low">Низкая</span></h4>
+    <p>Слово в адресе смешивает латинские и кириллические буквы, обычно это ошибка раскладки. Оно выглядит как то же слово в одном алфавите, но это другой адрес, поэтому ссылка, набранная по тому, что видно, никуда не ведёт.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/кoфе-по-турецки/</code>: в «кoфе» латинские o среди кириллицы в пути /ru/дефекты/кoфе-по-турецки/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Запишите слово одним алфавитом и перенаправьте старый адрес на исправленный редиректом 301.</p>
+  </div>
+  <div class="action-item low" id="finding-70">
+    <h4>Длинный адрес <span class="severity low">Низкая</span></h4>
+    <p>Адрес длиннее 100 символов. Длинными адресами труднее делиться, и в выдаче они могут обрезаться. Это эвристика, а не ограничение поисковых систем.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/url-too-long/long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long/</code>: 144 символа: http://test-site.example/defects/url-too-long/long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Используйте для новых страниц адреса короче. Смена действующего адреса требует редиректа.</p>
+  </div>
+  <div class="action-item low" id="finding-71">
+    <h4>Подчёркивания в адресе <span class="severity low">Низкая</span></h4>
+    <p>В пути адреса есть подчёркивания. Обычный разделитель слов в адресах это дефис.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/under_score/</code>: путь /defects/under_score/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Используйте дефисы в новых адресах. Смена действующего адреса требует редиректа.</p>
+  </div>
+  <div class="action-item low" id="finding-72">
+    <h4>Заглавные буквы в адресе <span class="severity low">Низкая</span></h4>
+    <p>В пути адреса есть заглавные буквы. Адреса чувствительны к регистру, поэтому смешанный регистр ведёт к дублям и битым ссылкам.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/Upper-Case/</code>: путь /defects/Upper-Case/; форма в нижнем регистре тоже отвечает 200 (проверено на адресе этого шаблона: /defects/upper-case/)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Отдавайте страницу по адресу в одном регистре: другую форму перенаправьте на него кодом 301 или 308, canonical поставьте на него же.</p>
+  </div>
+  <div class="action-item low" id="finding-73">
+    <h4>Элемент со множеством дочерних <span class="severity low">Низкая</span></h4>
+    <p>У одного элемента больше 60 прямых дочерних элементов, такую разметку браузер раскладывает медленно (рекомендация Lighthouse).</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/wide-dom/</code>: у элемента ul 61 прямой дочерний элемент</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Разбейте длинный список или разделите его на страницы.</p>
+  </div>
+  <div class="action-item info" id="finding-83">
+    <h4>Возможная страница ошибки с ответом 200 <span class="severity info">Инфо</span></h4>
+    <p>Адрес отвечает 200, но страница похожа на страницу ошибки: она говорит, что такой страницы нет, или совпадает с той, которую сайт показывает на адресах с ответом 404. Google называет это soft 404 и не берёт такую страницу в индекс. Это подозрение по признакам, перечисленным в доказательстве, а не вывод: Google решает по странице, которую отрисовал сам. Сначала проверьте адрес в Search Console (проверка URL). На оценку не влияет.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/soft-404/</code>: отвечает 200; title, H1: &quot;Page not found&quot;; 55 слов текста</li>
+      <li><code>/ru/дефекты/нет-страницы/</code>: отвечает 200; title, H1: &quot;Страница не найдена&quot;; 49 слов текста</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Откройте адрес и проверьте его в Search Console (проверка URL): если такой страницы нет, отдавайте 404 или 410 или сделайте редирект 301 на страницу, которая её заменила; если страница настоящая, пусть title, H1 и текст говорят, о чём она.</p>
+  </div>
+  <div class="action-item info" id="finding-84">
+    <h4>HTML передаётся без сжатия <span class="severity info">Инфо</span></h4>
+    <p>Сервер отдаёт HTML этих страниц как есть, хотя запрос разрешает сжатие. Браузеры и роботы Google читают gzip и Brotli, с ними HTML в несколько раз меньше, и страница приходит быстрее. Страницы меньше 14,6 КБ не названы: они и так приходят за один обмен с сервером. На оценку не влияет.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/plain-html/</code>: 36 КБ HTML без сжатия, с gzip было бы 7 КБ</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Включите Brotli или gzip для text/html на веб-сервере, у хостинга или в CDN и проверьте, что прокси перед сервером сжатие не снимает.</p>
+  </div>
+  <div class="action-item info" id="finding-85">
+    <h4>Директива robots.txt, которую Яндекс не читает <span class="severity info">Инфо</span></h4>
+    <p>robots.txt использует директиву, которую Яндекс не читает: Host (её нет среди поддерживаемых Яндексом директив, главный адрес он берёт из редиректов) или Crawl-delay в группе для Яндекса (не учитывается с 2018-02-22, скорость обхода задаётся в Яндекс Вебмастере). Строка не вредит, но для Яндекса ничего не делает.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 2 строки: Host: http://test-site.example, Crawl-delay: 2 в группе User-agent: yandex</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Уберите Host и Crawl-delay из групп Яндекса; перенаправьте остальные адреса на главный и задайте скорость обхода в Яндекс Вебмастере.</p>
+  </div>
+  <div class="action-item info" id="finding-86">
+    <h4>Кириллица в адресах транслитерирована двумя способами <span class="severity info">Инфо</span></h4>
+    <p>Адреса передают одну кириллическую букву латиницей по-разному, например я как ya на большинстве страниц и ia на этой. Поисковые системы читают оба написания, но смесь показывает, что адреса набирают вручную, и адрес следующей страницы нельзя предсказать по её заголовку. Это замечание о единообразии, а не правило ранжирования.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/кофе/braziliia-serrado/</code>: я записана как ia в braziliia (бразилия); 2 другие страницы пишут ya: /ru/кофе/kolumbiya-uila/, /ru/кофе/keniya-neri/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Выберите одну схему транслитерации для новых адресов; меняйте существующий адрес только с редиректом 301 со старого.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-2" data-score="93">2.2 Качество содержания</h3>
+  <p><strong>Оценка:</strong> <span class="status-pass">93/100</span> (проверок: 6)</p>
+  <h4>Находки</h4>
+  <div class="action-item high" id="finding-12">
+    <h4>Текст-заглушка <span class="severity high">Высокая</span></h4>
+    <p>В видимом тексте найден текст-заглушка, например lorem ipsum.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/placeholder-text/</code>: t before the coffee ships to customers. Lorem ipsum dolor sit amet.</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Замените заглушку настоящим текстом.</p>
+  </div>
+  <div class="action-item medium" id="finding-39">
+    <h4>Мало содержания <span class="severity medium">Средняя</span></h4>
+    <p>На странице меньше 200 слов видимого основного текста. Минимального числа слов у Google нет, поэтому это не правило ранжирования. Проверьте, что страница полностью отвечает на то, за чем пришёл посетитель.</p>
+    <p><strong>Затронуто:</strong> 5 адресов</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: 0 слов видимого основного текста; после JavaScript 0 слов</li>
+      <li><code>/defects/soft-404/</code>: 55 слов видимого основного текста; после JavaScript 55 слов</li>
+      <li><code>/defects/thin-content/</code>: 55 слов видимого основного текста; после JavaScript 55 слов</li>
+      <li><code>/ru/дефекты/мало-текста/</code>: 49 слов видимого основного текста; после JavaScript 49 слов</li>
+      <li><code>/ru/дефекты/нет-страницы/</code>: 49 слов видимого основного текста; после JavaScript 49 слов</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Дополните страницу, пока она полностью не отвечает на то, за чем пришёл посетитель, или объедините её с более полной.</p>
+  </div>
+  <div class="action-item medium" id="finding-40">
+    <h4>Title не отражён в тексте <span class="severity medium">Средняя</span></h4>
+    <p>Большинства значимых слов title нет в видимом тексте страницы.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-not-reflected/</code>: в тексте есть 0% значимых слов title; нет: download, pension, portal, quarterly, statement</li>
+      <li><code>/ru/дефекты/чужой-заголовок/</code>: в тексте есть 0% значимых слов title; нет: выписка, онлайн, пенсионный, счет</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Напишите title, который описывает то, о чём говорит страница.</p>
+  </div>
+  <div class="action-item medium" id="finding-41">
+    <h4>Description не отражена в тексте <span class="severity medium">Средняя</span></h4>
+    <p>Большинства значимых слов meta description нет в видимом тексте страницы.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/description-not-reflected/</code>: в тексте есть 0% значимых слов description; нет: download, pension, portal, quarterly, secure, statements</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Напишите meta description, которая передаёт то, о чём говорит страница.</p>
+  </div>
+  <div class="action-item info" id="finding-87">
+    <h4>Страницы с одинаковым текстом <span class="severity info">Инфо</span></h4>
+    <p>У нескольких индексируемых страниц один и тот же текст, слово в слово, что бы ни было в их title. Google собирает страницы с одинаковым основным содержанием в группу и показывает одну, которую выбирает сам, поэтому остальные могут не попасть в поиск. Google не считает это спамом и не наказывает за это. На оценку не влияет.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/same-text-a/</code>: тот же текст, что у 1 другой страницы: /defects/same-text-b/</li>
+      <li><code>/defects/same-text-b/</code>: тот же текст, что у 1 другой страницы: /defects/same-text-a/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Решите, какой адрес должен находиться в поиске. С остальных сделайте на него редирект 301 или укажите его в их canonical, если они должны открываться. Если нужна каждая страница, дайте каждой свой текст.</p>
+  </div>
+  <div class="action-item info" id="finding-88">
+    <h4>Страницы с почти одинаковым текстом <span class="severity info">Инфо</span></h4>
+    <p>У страниц совпадает не меньше 85% текста; меню, боковые блоки и другой текст, который повторяется по всему сайту, не считаются. Google собирает страницы с очень похожим основным содержанием в группу и показывает одну, которую выбирает сам. Языковые версии, страницы одного списка, а также товары и записи с разными числами или характеристиками здесь не названы. Это замер текста, а не решение Google. На оценку не влияет.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/similar-text-a/</code>: почти тот же текст, что у 1 другой страницы: /defects/similar-text-b/ (88%)</li>
+      <li><code>/defects/similar-text-b/</code>: почти тот же текст, что у 1 другой страницы: /defects/similar-text-a/ (88%)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Сравните страницы. Если они отвечают на один вопрос, объедините их в более полную и сделайте на неё редирект 301. Если нужна каждая, перепишите их так, чтобы каждая говорила своё.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-3" data-score="85">2.3 SEO страниц</h3>
+  <p><strong>Оценка:</strong> <span class="status-pass">85/100</span> (проверок: 20)</p>
+  <h4>Находки</h4>
+  <div class="action-item high" id="finding-13">
+    <h4>Нет title <span class="severity high">Высокая</span></h4>
+    <p>На странице нет тега title. Тогда поисковые системы составляют заголовок результата из другого текста, например из главного заголовка.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-title/</code>: нет элемента title</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте элемент title, который называет страницу словами, какими её ищут.</p>
+  </div>
+  <div class="action-item medium" id="finding-42">
+    <h4>Повторяющиеся title <span class="severity medium">Средняя</span></h4>
+    <p>У нескольких индексируемых страниц один и тот же title, поэтому в выдаче их не отличить друг от друга.</p>
+    <p><strong>Затронуто:</strong> 4 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-title-a/</code>: такой же title, как у 1 другой страницы: /defects/duplicate-title-b/</li>
+      <li><code>/defects/duplicate-title-b/</code>: такой же title, как у 1 другой страницы: /defects/duplicate-title-a/</li>
+      <li><code>/ru/дефекты/дубль-а/</code>: такой же title, как у 1 другой страницы: /ru/дефекты/дубль-б/</li>
+      <li><code>/ru/дефекты/дубль-б/</code>: такой же title, как у 1 другой страницы: /ru/дефекты/дубль-а/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Дайте каждой странице свой title.</p>
+  </div>
+  <div class="action-item medium" id="finding-43">
+    <h4>Нет H1 <span class="severity medium">Средняя</span></h4>
+    <p>На странице не найден заголовок H1.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: нет заголовка H1 с текстом</li>
+      <li><code>/defects/missing-h1/</code>: нет заголовка H1 с текстом</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте один H1, который называет страницу.</p>
+  </div>
+  <div class="action-item medium" id="finding-44">
+    <h4>Нет meta description <span class="severity medium">Средняя</span></h4>
+    <p>На странице нет meta description. Без неё поисковые системы пишут сниппет сами.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-description/</code>: нет meta description с содержимым</li>
+      <li><code>/ru/дефекты/без-описания/</code>: нет meta description с содержимым</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте meta description, которая в одном-двух предложениях передаёт суть страницы.</p>
+  </div>
+  <div class="action-item medium" id="finding-45">
+    <h4>Повторяющиеся теги в head <span class="severity medium">Средняя</span></h4>
+    <p>Один и тот же title, метатег или canonical встречается больше одного раза, поэтому непонятно, какой из них прочитают поисковые системы и соцсети.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-meta-tags/</code>: meta description x2</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Оставьте один title, одну meta description, один robots, один viewport, один canonical и по одному тегу Open Graph каждого вида.</p>
+  </div>
+  <div class="action-item medium" id="finding-46">
+    <h4>Title или description вне head <span class="severity medium">Средняя</span></h4>
+    <p>Title или meta description стоит после конца head, в теле страницы. Google описывает meta-теги как часть head, а инструменты, которые читают head (среди них Lighthouse), считают, что их нет. Так пишет фреймворк с потоковыми метаданными (Next.js) для браузеров и для роботов, которых он не узнал.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code>: title на байте 2539, meta description на байте 2595, head кончается на байте 375</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Выводите title и meta description внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent.</p>
+  </div>
+  <div class="action-item medium" id="finding-47">
+    <h4>Ссылки без текста <span class="severity medium">Средняя</span></h4>
+    <p>У части ссылок нет доступного текста: ни текста ссылки, ни подписи (label), ни alt у изображения.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/links-without-text/</code>: 1 ссылка: /coffee/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Дайте каждой ссылке текст, aria-label или изображение с alt.</p>
+  </div>
+  <div class="action-item medium" id="finding-48">
+    <h4>Нет атрибута lang <span class="severity medium">Средняя</span></h4>
+    <p>Элемент html не указывает язык страницы атрибутом lang.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-lang/</code>: у элемента html нет атрибута lang</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте атрибут lang к элементу html.</p>
+  </div>
+  <div class="action-item medium" id="finding-49">
+    <h4>Нет тегов Open Graph <span class="severity medium">Средняя</span></h4>
+    <p>На странице нет ни og:title, ни og:image, поэтому в превью ссылок нет ни заголовка, ни картинки.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-open-graph/</code>: нет ни og:title, ни og:image</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте og:title и og:image.</p>
+  </div>
+  <div class="action-item medium" id="finding-50">
+    <h4>Слишком короткий title <span class="severity medium">Средняя</span></h4>
+    <p>Title короче 30 символов. Очень короткий title редко описывает страницу так, чтобы по нему кликнули. Это эвристика, а не правило поисковых систем.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-too-short/</code>: 17 символов: Short title notes</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Напишите title, который говорит, о чём страница и для кого она.</p>
+  </div>
+  <div class="action-item low" id="finding-74">
+    <h4>Повторяющиеся заголовки H1 <span class="severity low">Низкая</span></h4>
+    <p>У нескольких индексируемых страниц один и тот же заголовок H1.</p>
+    <p><strong>Затронуто:</strong> 4 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-h1-a/</code>: такой же H1, как у 1 другой страницы: /defects/duplicate-h1-b/</li>
+      <li><code>/defects/duplicate-h1-b/</code>: такой же H1, как у 1 другой страницы: /defects/duplicate-h1-a/</li>
+      <li><code>/defects/same-text-a/</code>: такой же H1, как у 1 другой страницы: /defects/same-text-b/</li>
+      <li><code>/defects/same-text-b/</code>: такой же H1, как у 1 другой страницы: /defects/same-text-a/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Дайте каждой странице свой H1.</p>
+  </div>
+  <div class="action-item low" id="finding-75">
+    <h4>Повторяющиеся meta description <span class="severity low">Низкая</span></h4>
+    <p>У нескольких индексируемых страниц одна и та же meta description.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-description-a/</code>: такая же meta description, как у 1 другой страницы: /defects/duplicate-description-b/</li>
+      <li><code>/defects/duplicate-description-b/</code>: такая же meta description, как у 1 другой страницы: /defects/duplicate-description-a/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Дайте каждой странице свою meta description.</p>
+  </div>
+  <div class="action-item low" id="finding-76">
+    <h4>Неинформативный текст ссылки <span class="severity low">Низкая</span></h4>
+    <p>Часть ссылок в содержании использует общий текст вроде «нажмите здесь», который ничего не говорит о том, куда ведёт ссылка.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/generic-anchor/</code>: 1 ссылка: «Click here» на http://test-site.example/guides/</li>
+      <li><code>/ru/дефекты/общий-анкор/</code>: 1 ссылка: «подробнее» на http://test-site.example/ru/кофе/</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Пишите в тексте ссылки, куда она ведёт.</p>
+  </div>
+  <div class="action-item low" id="finding-77">
+    <h4>Пропущен уровень заголовка <span class="severity low">Низкая</span></h4>
+    <p>В основном содержании пропущены уровни заголовков, например после H2 сразу H4. Поиску Google порядок заголовков не важен, но пользователи экранных дикторов перемещаются по странице по уровням заголовков.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/heading-level-skip/</code>: 1 пропуск уровня заголовка в основном содержании</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Используйте уровни заголовков в основном содержании по порядку, не пропуская ни одного.</p>
+  </div>
+  <div class="action-item low" id="finding-78">
+    <h4>Слишком длинная meta description <span class="severity low">Низкая</span></h4>
+    <p>Meta description длиннее 160 символов и может обрезаться в выдаче. Это эвристика отображения, а не опубликованное ограничение поисковых систем.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/description-too-long/</code>: 190 символов: Northern Roast notes on a long description: how the team checks every batch, records the result for customers and then keeps writing about the roast well past the point where a snip...</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Сократите meta description и начните с главного.</p>
+  </div>
+  <div class="action-item low" id="finding-79">
+    <h4>Нет og:image <span class="severity low">Низкая</span></h4>
+    <p>На странице нет og:image, поэтому в превью ссылок нет картинки.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-og-image/</code>: og:title есть, og:image нет</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте og:image с абсолютным адресом.</p>
+  </div>
+  <div class="action-item low" id="finding-80">
+    <h4>Больше одного H1 <span class="severity low">Низкая</span></h4>
+    <p>На странице больше одного H1. Google пишет, что идеального числа заголовков нет, поэтому само по себе это на поиск не влияет. Проверьте, что самый заметный заголовок называет страницу.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/multiple-h1/</code>: 2 заголовка H1: Two main headings notes, A second main heading on the page</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Оставьте H1 у заголовка, который называет страницу, остальные понизьте.</p>
+  </div>
+  <div class="action-item low" id="finding-81">
+    <h4>og:url не совпадает с canonical <span class="severity low">Низкая</span></h4>
+    <p>og:url отличается от canonical, поэтому при публикации в соцсетях ссылка может вести не на тот адрес, который используют поисковые системы.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/og-url-differs/</code>: og:url http://test-site.example/coffee/, canonical http://test-site.example/defects/og-url-differs/ (одна лишь разница в слеше в конце не считается)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в og:url канонический адрес.</p>
+  </div>
+  <div class="action-item low" id="finding-82">
+    <h4>Слишком длинный title <span class="severity low">Низкая</span></h4>
+    <p>Title длиннее 60 символов и может обрезаться в выдаче. Это эвристика отображения, а не опубликованное ограничение поисковых систем.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-too-long/</code>: 63 символа: Title too long notes by Northern Roast, written at great length</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Сократите title и поставьте главные слова в начало.</p>
+  </div>
+  <div class="action-item info" id="finding-89">
+    <h4>Атрибут lang не совпадает с языком текста <span class="severity info">Инфо</span></h4>
+    <p>Атрибут lang называет один язык, а страница написана на другом: русский текст при lang=en или английский при lang=ru. По этому атрибуту программы чтения с экрана выбирают голос и произношение (WCAG 3.1.1, уровень A), поэтому такую страницу они читают неправильно. Google его не использует: язык он определяет по видимому тексту. Причина одна из двух: неверный атрибут, часто это значение шаблона по умолчанию, или страницу не перевели. Код, цитаты и части со своим атрибутом lang не считаются. Баллы за это не снимаются.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/russian-lang/</code>: в lang указан ru, а текст английский: латиница составляет 100% букв, слов в тексте 365</li>
+      <li><code>/ru/дефекты/чужой-язык/</code>: в lang указан en, а текст русский: кириллица составляет 100% букв, слов в тексте 327</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Укажите в атрибуте lang язык, на котором написана страница, например lang=&quot;ru&quot;. Если страница должна быть на указанном языке, переведите её.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-4" data-score="98">2.4 Микроразметка</h3>
+  <p><strong>Оценка:</strong> <span class="status-pass">98/100</span> (проверок: 3)</p>
+  <h4>Находки</h4>
+  <div class="action-item medium" id="finding-51">
+    <h4>В разметке нет обязательного поля <span class="severity medium">Средняя</span></h4>
+    <p>В JSON-LD у объекта нет поля, которое Google требует для расширенного результата, или поле пустое. Google пишет, что объекты без обязательного поля в расширенные результаты не попадают; поле части объекта, например фрагмента видео, лишает только этой части. Сама страница индексируется как раньше. Сравнение идёт по спискам Google для хлебных крошек, местной компании, события, видео, вакансии и рецепта. Верны ли значения, не проверяется, Microdata не читается.</p>
+    <p><strong>Затронуто:</strong> 2 адреса</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/schema-required-field/</code>: Event: location.address; BreadcrumbList: itemListElement.item</li>
+      <li><code>/ru/дефекты/адрес-кофейни/</code>: CafeOrCoffeeShop: address</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте поля, названные в доказательстве, со значениями, которые есть на странице. Если такого значения нет, выберите тип, которому оно не нужно, или уберите объект либо ту его часть, которой нужно это поле.</p>
+  </div>
+  <div class="action-item medium" id="finding-52">
+    <h4>Ошибка в JSON-LD <span class="severity medium">Средняя</span></h4>
+    <p>Блок JSON-LD не является корректным JSON, поэтому поисковые системы не могут прочитать из него ничего, и страница теряет расширенный результат, ради которого блок был добавлен.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/invalid-jsonld/</code>: 1 из 1 блока JSON-LD: блок 1: Illegal trailing comma before end of object: line 1 column 20 (char 19)</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Исправьте синтаксис JSON в блоке, чтобы он разбирался.</p>
+  </div>
+  <div class="action-item info" id="finding-90">
+    <h4>В разметке нет рекомендуемого поля <span class="severity info">Инфо</span></h4>
+    <p>В JSON-LD у объекта нет поля, которое Google рекомендует и которое подходит любой странице такого вида: например, автора у статьи или логотипа у организации. Расширенный результат работает и без него. Google просит указывать меньше полей, но полных и точных, поэтому добавляйте только то, что действительно есть на странице. Поля, которые нужны лишь некоторым страницам, здесь не названы. Баллы за это не снимаются.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/schema-recommended-field/</code>: BlogPosting: image, author</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте поля, названные в доказательстве, если их значения есть на странице. Неизвестное не пишите: лучше меньше полей, но верных.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-5" data-score="97">2.5 Изображения</h3>
+  <p><strong>Оценка:</strong> <span class="status-pass">97/100</span> (проверок: 3)</p>
+  <h4>Находки</h4>
+  <div class="action-item medium" id="finding-53">
+    <h4>Битые картинки <span class="severity medium">Средняя</span></h4>
+    <p>Картинки на странице ссылаются на файлы, которых нет: сервер отвечает 404 или 410. Посетители видят пустое место, а поиску по картинкам нечего индексировать. Файлы с любым другим ответом (403, 429, нет ответа) не считаются.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-image/</code>: 1 картинка: /static/gone/latte.jpg (HTTP 404)</li>
+    </ul>
+    <p><strong>Доказательство:</strong> не найдено: 1 картинка: /static/gone/latte.jpg (HTTP 404) на 1 странице</p>
+    <p><strong>Рекомендация:</strong> Верните каждый файл на его адрес, укажите в теге файл, который есть, или уберите тег.</p>
+  </div>
+  <div class="action-item medium" id="finding-54">
+    <h4>Изображения без alt <span class="severity medium">Средняя</span></h4>
+    <p>У части изображений нет атрибута alt. На текст alt опираются экранные дикторы и поиск по картинкам. Для декоративных изображений пустой alt правилен.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/images-missing-alt/</code>: 1 из 2 изображений: /static/chart.png</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте каждому изображению alt, описывающий его, или пустой alt для декоративного.</p>
+  </div>
+  <div class="action-item medium" id="finding-55">
+    <h4>Изображения без размеров <span class="severity medium">Средняя</span></h4>
+    <p>У части изображений нет атрибутов width и height, поэтому вёрстка сдвигается, пока они загружаются.</p>
+    <p><strong>Затронуто:</strong> 1 адрес</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/images-missing-dimensions/</code>: 1 из 2 изображений: /static/chart.png</li>
+    </ul>
+    <p><strong>Рекомендация:</strong> Добавьте каждому изображению атрибуты width и height.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-6">2.6 Внутренний ссылочный вес</h3>
+  <p>Внутренний PageRank по 856 учитываемым ссылкам между 132 страницами. Оценка 100 у самой сильной страницы сайта. Это описание собственной структуры ссылок сайта, а не позиции в поиске. Важной странице внизу списка нужны ссылки с более сильных страниц.</p>
+  <h4>Страницы с наибольшим внутренним весом</h4>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Страницы с наибольшим внутренним весом"><table>
+    <thead>
+      <tr><th>Страница</th><th>Оценка</th><th>Ссылающихся страниц</th><th>Кликов от главной</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/</code></td><td>100.0</td><td>129</td><td>0</td></tr>
+      <tr><td><code>/ru/</code></td><td>92.1</td><td>129</td><td>1</td></tr>
+      <tr><td><code>/guides/</code></td><td>58.0</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/coffee/</code></td><td>57.4</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/about/</code></td><td>54.3</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/contact/</code></td><td>54.3</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/ru/кофе/</code></td><td>40.2</td><td>20</td><td>2</td></tr>
+      <tr><td><code>/ru/обжарка/</code></td><td>35.2</td><td>20</td><td>2</td></tr>
+      <tr><td><code>/ru/доставка/</code></td><td>16.5</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/ru/дефекты/</code></td><td>16.5</td><td>1</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Индексируемые страницы с наименьшим весом</h4>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Индексируемые страницы с наименьшим весом"><table>
+    <thead>
+      <tr><th>Страница</th><th>Оценка</th><th>Ссылающихся страниц</th><th>Кликов от главной</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/landing/spring-sale/</code></td><td>0.9</td><td>0</td><td>нет пути по ссылкам</td></tr>
+      <tr><td><code>/defects/missing-title/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/title-too-long/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/title-too-short/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/missing-description/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/description-too-long/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/duplicate-meta-tags/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/missing-h1/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/multiple-h1/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/heading-level-skip/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+  <h3 id="section-2-7">2.7 Шаблоны адресов</h3>
+  <p>Адреса, сгруппированные по маршруту, который их отдаёт: сегмент пути в основном из цифр это {id}, сегмент со множеством разных соседей это {slug}. Один шаблон получал не больше 100 запросов обхода, пока не были обойдены все остальные адреса.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="2.7 Шаблоны адресов"><table>
+    <thead>
+      <tr><th>Шаблон</th><th>Известно адресов</th><th>Проверено страниц</th><th>Ответ сервера</th><th>Находки</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/defects/{slug}</code></td><td>77</td><td>77</td><td>0 мс</td><td>87</td></tr>
+      <tr><td><code>/ru/дефекты/{slug}</code></td><td>12</td><td>12</td><td>0 мс</td><td>13</td></tr>
+      <tr><td><code>/</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/about</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/accounts/{id}</code></td><td>1</td><td>1</td><td>1 мс</td><td>0</td></tr>
+      <tr><td><code>/archive</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}/harvest</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}/harvest/lot-notes</code></td><td>1</td><td>1</td><td>0 мс</td><td>1</td></tr>
+      <tr><td><code>/coffee</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/coffee/colombia-huila</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/coffee/ethiopia-yirgacheffe</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/coffee/ethiopia-yirgacheffe/sample-pack</code></td><td>1</td><td>1</td><td>0 мс</td><td>1</td></tr>
+      <tr><td><code>/coffee/kenya-nyeri</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td><code>/contact</code></td><td>1</td><td>1</td><td>0 мс</td><td>0</td></tr>
+      <tr><td>Другие шаблоны (41)</td><td>40</td><td>30</td><td>0 мс</td><td>18</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ответ сервера: медиана времени до первого байта по проверенным страницам. Это по одному запросу на страницу с одного компьютера во время обхода, а не данные посетителей. До 800 мс хорошо, больше 1800 мс плохо (web.dev).</p>
+  <hr class="divider">
+  <h3 id="section-2-8">2.8 Варианты одного адреса</h3>
+  <p>Одна страница часто открывается по нескольким адресам. Каждая строка показывает, куда ведёт адрес и что его туда отправляет. Основной здесь тот адрес, который называют сигналы самого сайта. Какой адрес взял в поиск Google или Яндекс, видно только в Search Console и Яндекс Вебмастере.</p>
+  <p>Групп вариантов: 6, адресов в них: 18. Все сигналы согласны: 0, часть называет другой адрес: 2, на разбор: 4.</p>
+  <h4>На разбор: /defects/canonical-loop/, /defects/canonical-loop/contacts/</h4>
+  <ul>
+    <li><code>/defects/canonical-loop/ → /defects/canonical-loop/contacts/ (редирект скриптом) → /defects/canonical-loop/ (canonical)</code></li>
+  </ul>
+  <p>Sitemap называет /defects/canonical-loop/. Внутренние ссылки ведут на /defects/canonical-loop/ (1), /defects/canonical-loop/contacts/ (1).</p>
+  <p><strong>Рекомендация:</strong> Сигналы ходят по кругу, поэтому ни один из адресов не основной. Выберите его, затем направьте на него редиректы, canonical, sitemap и ссылки.</p>
+  <h4>На разбор: /defects/canonical-to-broken/, /gone/</h4>
+  <ul>
+    <li><code>/defects/canonical-to-broken/ → /gone/ (canonical)</code></li>
+  </ul>
+  <p>Внутренние ссылки ведут на /defects/canonical-to-broken/ (1).</p>
+  <p><strong>Рекомендация:</strong> Всё ведёт на /gone/, а этот адрес не открывается. Восстановите его или назовите другой основной адрес.</p>
+  <h4>На разбор: /gift-cards, /gift-cards/</h4>
+  <ul>
+    <li><code>/gift-cards (дальше не ведёт)</code></li>
+    <li><code>/gift-cards/ (дальше не ведёт)</code></li>
+  </ul>
+  <p>Sitemap называет /gift-cards/. Внутренние ссылки ведут на /gift-cards/ (1). Одинаковое содержимое у адресов /gift-cards, /gift-cards/.</p>
+  <p><strong>Рекомендация:</strong> Несколько адресов показывают одну страницу, и ни один не уступает: /gift-cards, /gift-cards/. Выберите основной и укажите его в canonical остальных или поставьте с них редирект.</p>
+  <h4>На разбор: /loop/a, /loop/b</h4>
+  <ul>
+    <li><code>/loop/a → /loop/b (редирект 301) → /loop/a (редирект 301)</code></li>
+  </ul>
+  <p>Внутренние ссылки ведут на /loop/a (1).</p>
+  <p><strong>Рекомендация:</strong> Сигналы ходят по кругу, поэтому ни один из адресов не основной. Выберите его, затем направьте на него редиректы, canonical, sitemap и ссылки.</p>
+  <h4>Часть сигналов называет другой адрес: основной адрес /coffee/</h4>
+  <ul>
+    <li><code>/old/a → /old/b (редирект 301) → /old/c (редирект 302) → /coffee/ (редирект 301)</code></li>
+    <li><code>/defects/canonical-to-redirect/ → /old-coffee/ (canonical) → /coffee/ (редирект 301)</code></li>
+    <li><code>/defects/javascript-redirect/ → /coffee/ (редирект скриптом)</code></li>
+  </ul>
+  <p>Sitemap называет /coffee/, /defects/javascript-redirect/, /old-coffee/. Внутренние ссылки ведут на /coffee/ (109), /defects/canonical-to-redirect/ (1), /defects/javascript-redirect/ (1), и ещё 2. hreflang называет /old-coffee/ (1).</p>
+  <p><strong>Рекомендация:</strong> Направьте прямо на основной адрес: цепочка редиректов, canonical, sitemap, внутренние ссылки, hreflang.</p>
+  <h4>Часть сигналов называет другой адрес: основной адрес /coffee/ethiopia-yirgacheffe/</h4>
+  <ul>
+    <li><code>/defects/canonical-chain/ → /coffee/ethiopia-yirgacheffe/sample-pack/ (canonical) → /coffee/ethiopia-yirgacheffe/ (canonical)</code></li>
+  </ul>
+  <p>Sitemap называет /coffee/ethiopia-yirgacheffe/. Внутренние ссылки ведут на /coffee/ethiopia-yirgacheffe/sample-pack/ (2), /coffee/ethiopia-yirgacheffe/ (1), /defects/canonical-chain/ (1).</p>
+  <p><strong>Рекомендация:</strong> Направьте прямо на основной адрес: canonical, внутренние ссылки.</p>
+  <hr class="divider">
+  <h3 id="section-2-9">2.9 Адреса с параметрами</h3>
+  <p>Адрес с параметрами стоит запроса, как любая другая страница. Адреса, которые отличаются одним параметром, сравнили по title, H1, языку, карточкам и основному тексту на уже прочитанных страницах. Фильтр, который работает только в JavaScript, в HTML с сервера следов не оставляет.</p>
+  <p>Запросов к адресам с параметрами: 2 из 141 (1%). По назначению: фильтр или содержимое (2).</p>
+  <h4>Раздел <code>/defects</code></h4>
+  <p>Запросов в разделе: 81, с параметрами: 1. Прочитано страниц по этим путям: 1, разных среди них: 1.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Раздел /defects"><table>
+    <thead><tr><th>Параметр</th><th>Назначение по имени</th><th>Запросы</th><th>Что меняет</th><th>Что сделать</th></tr></thead>
+    <tbody>
+      <tr><td><code>color</code></td><td>фильтр или содержимое</td><td>1</td><td>неизвестно: обход не прочитал двух адресов, которые отличаются только им</td><td>Вывода нет.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Раздел <code>/shop</code></h4>
+  <p>Запросов в разделе: 4, с параметрами: 1. Прочитано страниц по этим путям: 2, разных среди них: 2.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Раздел /shop"><table>
+    <thead><tr><th>Параметр</th><th>Назначение по имени</th><th>Запросы</th><th>Что меняет</th><th>Что сделать</th></tr></thead>
+    <tbody>
+      <tr><td><code>roast</code></td><td>фильтр или содержимое</td><td>1</td><td>title или H1 (сравнений: 1 из 1)<br><code>/shop/beans/?roast=dark ↔ /shop/beans/</code></td><td>Оставить: здесь параметр открывает другую страницу. Правило Clean-param не должно захватывать этот раздел.</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+  <h3 id="section-2-10">2.10 До и после JavaScript</h3>
+  <p>Часть страниц обход открыл ещё и в Chromium. Ниже HTML, который отдал сервер, стоит рядом со страницей после JavaScript. Title и H1 скрипт писать может. Noindex или canonical, который меняет скрипт, это проблема: она есть в списке находок.</p>
+  <p>Открыто страниц: 5. Отрисовка не завершилась: 0. Браузер не смог прочитать: 0.</p>
+  <p>Страниц, где title, H1, robots и canonical до и после JavaScript одинаковы: 5.</p>
+  <h4>Страницы, где в HTML мало текста</h4>
+  <p>Лимит браузера на обход, страниц: 50. Сначала на каждый шаблон адресов открывается страниц: 3. Больше только там, где страницы ведут себя по-разному или отрисовка не завершилась. О странице, которую не открывали, по соседним страницам её шаблона вывод не делается.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Страницы, где в HTML мало текста"><table>
+    <thead><tr><th>Шаблон адресов</th><th>Страницы</th><th>Открыто</th><th>Что показали открытые страницы</th><th>Не открыто</th></tr></thead>
+    <tbody>
+      <tr><td><code>/defects/{slug}</code></td><td>3</td><td>3</td><td>текста мало и после JavaScript: 3</td><td>0</td></tr>
+      <tr><td><code>/ru/дефекты/{slug}</code></td><td>2</td><td>2</td><td>текста мало и после JavaScript: 2</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-3">3. План действий</h2>
+  </div>
+
+  <p>Внутри этапа сначала идут важные страницы, закрытые от поиска, затем правки на большем числе адресов, затем более простые. Трудоёмкость оценочная: исходный код сайта не читался.</p>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Этап 1: критичные исправления <span class="effort">Неделя 1</span></h4>
+    <ul>
+      <li>Noindex в meta robots (2 адреса): Уберите noindex из meta robots, если страница должна быть в поиске. <span class="place">Почему здесь: важные страницы не могут попасть в поиск: /defects/noindex-in-sitemap/ (есть в sitemap); 2 адреса; правка на каждом адресе.</span></li>
+      <li>Noindex в X-Robots-Tag (1 адрес): Перестаньте отдавать noindex в заголовке X-Robots-Tag, если страница должна быть в поиске. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Этап 2: важные улучшения <span class="effort">Недели 2-3</span></h4>
+    <ul>
+      <li>Canonical вне head (1 адрес): Выводите canonical внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Canonical с редиректом обратно (1 адрес): Выберите один адрес для этого содержимого: пусть он отвечает 200, второй адрес перенаправьте на него на сервере кодом 301 или 308, и укажите его в canonical обеих страниц. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Canonical на страницу, которая не загружается (1 адрес): Укажите в canonical адрес, который отвечает 200. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет title (1 адрес): Добавьте элемент title, который называет страницу словами, какими её ищут. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Зацикленный редирект (1 адрес): Разорвите цикл: пусть один адрес отвечает 200, а остальные перенаправляются на него. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Canonical указывает на другую страницу (4 адреса): Укажите в canonical эту страницу или подтвердите, что индексировать нужно другой адрес. <span class="place">Почему здесь: 4 адреса; правка на каждом адресе.</span></li>
+      <li>Битые внутренние ссылки (2 адреса): Направьте каждую ссылку на страницу, которая отвечает 200, или уберите её. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Редирект скриптом (2 адреса): Перенаправляйте на сервере кодом 301 или 308, например правилами редиректов фреймворка или в middleware, до начала потоковой отдачи страницы. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>HTML больше 2 МБ (1 адрес): Вынесите встроенные скрипты, стили и данные из HTML-документа. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Текст-заглушка (1 адрес): Замените заглушку настоящим текстом. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Фреймы (1 адрес): Замените frameset одним HTML-документом. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Этап 3: оптимизация <span class="effort">Месяц 2</span></h4>
+    <ul>
+      <li>Битые картинки (1 адрес): Верните каждый файл на его адрес, укажите в теге файл, который есть, или уберите тег. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Цепочка canonical (1 адрес): Укажите в canonical страницу, которая сама каноническая. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Canonical на редирект (1 адрес): Укажите в canonical конечный адрес. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Кодировки противоречат друг другу (1 адрес): Укажите одну и ту же кодировку в заголовке Content-Type и в meta. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Clean-param склеивает страницы с разным содержимым (1 адрес): Уберите параметр из правила Clean-param или сузьте его префикс пути, чтобы Яндекс оставил адреса с разным содержимым. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Description не отражена в тексте (1 адрес): Напишите meta description, которая передаёт то, о чём говорит страница. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Повторяющиеся теги в head (1 адрес): Оставьте один title, одну meta description, один robots, один viewport, один canonical и по одному тегу Open Graph каждого вида. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Первое изображение грузится лениво (1 адрес): Уберите loading=&quot;lazy&quot; у первого изображения основного содержания. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Title или description вне head (1 адрес): Выводите title и meta description внутри head: в Next.js получайте метаданные до начала потоковой отдачи (htmlLimitedBots) и не давайте CDN отдавать один вариант страницы всем User-Agent. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Ссылка hreflang на страницу вне индекса (1 адрес): Укажите в ссылке hreflang конечный индексируемый канонический адрес этой языковой версии. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Один код hreflang для нескольких адресов (1 адрес): Оставьте у каждого языка и региона один адрес на странице: удалите лишние ссылки или исправьте их коды. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Код hreflang, который поисковики не читают (1 адрес): Пишите каждое значение hreflang как двухбуквенный код языка ISO 639-1, после него при необходимости код письменности ISO 15924 и код страны ISO 3166-1 (kk-KZ, en-GB, zh-Hant-TW), или x-default. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Hreflang без ссылки на себя (1 адрес): Добавьте ссылку hreflang на саму страницу. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Ссылка hreflang без обратной ссылки (1 адрес): Сделайте так, чтобы каждая страница языкового набора называла все остальные и саму себя теми же адресами, или уберите ссылку на страницу, которая не является версией этой. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Изображения без alt (1 адрес): Добавьте каждому изображению alt, описывающий его, или пустой alt для декоративного. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Изображения без размеров (1 адрес): Добавьте каждому изображению атрибуты width и height. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Ошибка в JSON-LD (1 адрес): Исправьте синтаксис JSON в блоке, чтобы он разбирался. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Незакодированные пути ссылок на странице в устаревшей кодировке (1 адрес): Запишите такие пути в процентной кодировке UTF-8 (/%D0%BA%D0%BE%D1%84%D0%B5/ для /кофе/) или отдавайте страницы в UTF-8. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Ссылки без текста (1 адрес): Дайте каждой ссылке текст, aria-label или изображение с alt. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Редирект через meta refresh (1 адрес): Замените meta refresh серверным редиректом 301 или 308. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Зеркала адреса отдают одну и ту же страницу (1 адрес): Перенаправляйте все остальные формы адреса на страницу редиректом 301 с сохранением пути и параметров, в правиле сервера или фреймворка, которое отдаёт обе. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Зеркала адреса перенаправляют не туда (1 адрес): Пусть правило редиректа сохраняет путь и параметры, чтобы каждая форма адреса попадала на ту же страницу одним редиректом 301. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет canonical (1 адрес): Добавьте canonical на саму страницу с её абсолютным адресом. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Не указана кодировка (1 адрес): Укажите кодировку в &lt;meta charset=&quot;utf-8&quot;&gt; или в заголовке Content-Type. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет атрибута lang (1 адрес): Добавьте атрибут lang к элементу html. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет тегов Open Graph (1 адрес): Добавьте og:title и og:image. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет viewport (1 адрес): Добавьте &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Nofollow на всю страницу (1 адрес): Уберите nofollow из правила robots страницы, если не все ссылки на ней нужно закрыть. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Страницы-сироты (1 адрес): Поставьте на страницу ссылку со связанной страницы или уберите её из sitemap. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Цепочка редиректов (1 адрес): Перенаправляйте первый адрес сразу на конечный. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Группа робота в robots.txt теряет общие правила (1 адрес): Скопируйте каждое правило Disallow, которое должно действовать для всех роботов, в каждую группу отдельного робота или уберите эту группу. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>В sitemap есть страницы с noindex (1 адрес): Уберите страницу из sitemap или снимите с неё noindex. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>В sitemap есть адреса, которые не отвечают 200 (1 адрес): Оставьте в sitemap только адреса, которые отвечают 200. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Слишком короткий title (1 адрес): Напишите title, который говорит, о чём страница и для кого она. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Повторяющиеся title (4 адреса): Дайте каждой странице свой title. <span class="place">Почему здесь: 4 адреса; правка на каждом адресе.</span></li>
+      <li>Битые скрипты или стили (2 адреса): Верните каждый файл на его адрес, укажите в теге файл текущей сборки или уберите тег. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Нет H1 (2 адреса): Добавьте один H1, который называет страницу. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Нет meta description (2 адреса): Добавьте meta description, которая в одном-двух предложениях передаёт суть страницы. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>В разметке нет обязательного поля (2 адреса): Добавьте поля, названные в доказательстве, со значениями, которые есть на странице. Если такого значения нет, выберите тип, которому оно не нужно, или уберите объект либо ту его часть, которой нужно это поле. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Title не отражён в тексте (2 адреса): Напишите title, который описывает то, о чём говорит страница. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Мало содержания (5 адресов): Дополните страницу, пока она полностью не отвечает на то, за чем пришёл посетитель, или объедините её с более полной. <span class="place">Почему здесь: 5 адресов; нужно писать текст или код.</span></li>
+      <li>Адрес с параметрами (2 адреса): Ссылайтесь на чистый адрес и укажите его в canonical. <span class="place">Почему здесь: 2 адреса; нужно писать текст или код.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Этап 4: остальное <span class="effort">Постоянно</span></h4>
+    <ul>
+      <li>Страницы глубоко в структуре сайта (1 адрес): Поставьте на страницу ссылку с раздела ближе к главной. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Пропущен уровень заголовка (1 адрес): Используйте уровни заголовков в основном содержании по порядку, не пропуская ни одного. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>В наборе hreflang нет x-default (1 адрес): Добавьте на каждую страницу набора ссылку hreflang x-default на версию для посетителей, чей язык не подошёл ни к одной версии: обычно это страница выбора языка или основная версия. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Ссылки на адреса, закрытые в robots.txt (1 адрес): Уберите ссылку или откройте адрес в robots.txt, если его нужно обходить. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Слишком длинная meta description (1 адрес): Сократите meta description и начните с главного. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Зеркала адреса перенаправляют временным редиректом (1 адрес): Замените редирект с каждой другой формы адреса постоянным (301 или 308) с сохранением пути и параметров. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет doctype (1 адрес): Начните документ с &lt;!doctype html&gt;. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Нет og:image (1 адрес): Добавьте og:image с абсолютным адресом. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Больше одного H1 (1 адрес): Оставьте H1 у заголовка, который называет страницу, остальные понизьте. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>og:url не совпадает с canonical (1 адрес): Укажите в og:url канонический адрес. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Страниц нет в sitemap (1 адрес): Добавьте страницу в sitemap. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Правило Clean-param, которое Яндекс не может прочитать (1 адрес): Запишите правило как Clean-param: name1&amp;name2 /path-prefix, где префикс содержит только A-Z, a-z, 0-9 и . - / * _. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Правило robots.txt со слэшем не закрывает страницу (1 адрес): Если страницу хотели закрыть, напишите правило без слэша в конце (Disallow: /page) или с $ (Disallow: /page$), чтобы закрыть только этот адрес. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Кириллица в robots.txt (1 адрес): Запишите каждый путь в процентной кодировке, а каждое доменное имя в punycode. <span class="place">Почему здесь: один файл или одна настройка сайта; скорее всего, хватит одной правки.</span></li>
+      <li>Слишком длинный title (1 адрес): Сократите title и поставьте главные слова в начало. <span class="place">Почему здесь: 1 адрес; скорее всего, хватит одной правки.</span></li>
+      <li>Повторяющиеся заголовки H1 (4 адреса): Дайте каждой странице свой H1. <span class="place">Почему здесь: 4 адреса; правка на каждом адресе.</span></li>
+      <li>Повторяющиеся meta description (2 адреса): Дайте каждой странице свою meta description. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Неинформативный текст ссылки (2 адреса): Пишите в тексте ссылки, куда она ведёт. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Внутренние ссылки на редиректы (2 адреса): Ссылайтесь сразу на конечный адрес. <span class="place">Почему здесь: 2 адреса; правка на каждом адресе.</span></li>
+      <li>Устаревшие теги HTML (2 адреса): Замените устаревшие теги современным HTML и CSS. <span class="place">Почему здесь: 2 адреса; нужно писать текст или код.</span></li>
+      <li>Глубокая вложенность DOM (1 адрес): Упростите разметку: уберите обёртки, которые ничего не значат. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Двойной слеш в адресе (1 адрес): Ссылайтесь на адрес с одинарными слешами и перенаправляйте другую форму. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Латинские и кириллические буквы в одном слове адреса (1 адрес): Запишите слово одним алфавитом и перенаправьте старый адрес на исправленный редиректом 301. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Длинный адрес (1 адрес): Используйте для новых страниц адреса короче. Смена действующего адреса требует редиректа. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Подчёркивания в адресе (1 адрес): Используйте дефисы в новых адресах. Смена действующего адреса требует редиректа. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Заглавные буквы в адресе (1 адрес): Отдавайте страницу по адресу в одном регистре: другую форму перенаправьте на него кодом 301 или 308, canonical поставьте на него же. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+      <li>Элемент со множеством дочерних (1 адрес): Разбейте длинный список или разделите его на страницы. <span class="place">Почему здесь: 1 адрес; нужно писать текст или код.</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="section" data-flow="continue">
+  <div class="section-header">
+    <h2 id="section-4">4. Источники данных и методика</h2>
+  </div>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="4. Источники данных и методика"><table>
+    <thead>
+      <tr><th>Источник</th><th>Описание</th><th>Обновление</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Обход сайта</td><td>Прочитано страниц: 132. HTML, ссылки, заголовки ответов, robots.txt и sitemap</td><td>Прочитано 26 декабря 2026 г.</td></tr>
+      <tr><td>Страницы в браузере</td><td>Открыто страниц в Chromium: 5. Что скрипты меняют в HTML</td><td>Прочитано 26 декабря 2026 г.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color: #64748b; font-size: 9pt; margin-top: 4mm; text-align: center;">
+    Отчёт подготовлен Searchwright, 26 декабря 2026 г.<br>
+    Важность проблем и оценка считаются по постоянным правилам, версия 1.
+  </p>
+</div>
+
+</main>
+</body>
+</html>

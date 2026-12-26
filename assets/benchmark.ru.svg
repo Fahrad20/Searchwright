@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="324" viewBox="0 0 1200 324" role="img" lang="ru" aria-labelledby="title">
-<title id="title">Тестовый сайт. Найдено 105 ошибок из 105, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 2,3 секунды.</title>
+<title id="title">Тестовый сайт. Найдено 120 ошибок из 120, ложных срабатываний нет. От обхода 500 страниц до HTML-отчёта прошло 2,4 секунды.</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
@@ -141,11 +141,11 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 <path d="M77 -32l30 32l-30 32" fill="none" stroke="#5748c1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-2640ms"/>
 <path d="M100 -32l30 32l-30 32" fill="none" stroke="#5748c1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" class="pass" style="animation-delay:-2380ms"/>
 </g>
-<text x="200" y="222" font-size="88" font-weight="720" text-anchor="middle" letter-spacing="-1.45" fill="#008079">105/105</text>
+<text x="200" y="222" font-size="88" font-weight="720" text-anchor="middle" letter-spacing="-1.45" fill="#008079">120/120</text>
 <text x="200" y="280" font-size="37" font-weight="570" text-anchor="middle" letter-spacing="-0.3" fill="#101f42">ошибок найдено</text>
 <text x="600" y="222" font-size="88" font-weight="720" text-anchor="middle" letter-spacing="-1.45" fill="#245ac5">0</text>
 <text x="600" y="280" font-size="37" font-weight="570" text-anchor="middle" letter-spacing="-0.3" fill="#101f42">ложных тревог</text>
-<text x="1000" y="222" font-size="88" font-weight="720" text-anchor="middle" letter-spacing="-1.45" fill="#5748c1">2,3 с</text>
+<text x="1000" y="222" font-size="88" font-weight="720" text-anchor="middle" letter-spacing="-1.45" fill="#5748c1">2,4 с</text>
 <text x="1000" y="280" font-size="37" font-weight="570" text-anchor="middle" letter-spacing="-0.3" fill="#101f42">на 500 страниц</text>
 </g>
 </svg>

@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample SEO audit report | Searchwright</title>
+<meta name="description" content="A full Searchwright audit report: 132 pages of a test site with planted bugs, 90 findings, each with its addresses, the page code and a fix.">
+<link rel="canonical" href="https://fahrad20.github.io/Searchwright/report/">
+<link rel="alternate" hreflang="en" href="https://fahrad20.github.io/Searchwright/report/">
+<link rel="alternate" hreflang="ru" href="https://fahrad20.github.io/Searchwright/report/ru/">
+<style>
+.sample-bar{font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b1530;color:#e8eefc;
+box-shadow:0 0 0 100vmax #0b1530;clip-path:inset(0 -100vmax);padding:10px 0;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.sample-bar span{flex:1 1 auto}
+.sample-bar a{color:#7fe9d4;text-decoration:underline;text-underline-offset:3px}
+@media print{.sample-bar{display:none}}
+</style>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @top-right {
+      content: string(section, first-except);
+      font-size: 8pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Confidential";
+      font-size: 7pt;
+      color: #d6d3cc;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "test-site.example SEO Report";
+      font-size: 8pt;
+      color: #cbd5e1;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background: white;
+  }
+
+  .title-page {
+    page: first;
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #1a1a2e;
+    position: relative;
+    padding: 50mm 30mm 40mm 30mm;
+    border-top: 6mm solid #1e3a5f;
+  }
+
+  .title-page .badge {
+    background: #f7f6f3;
+    border: 1px solid #d6d3cc;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15mm;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 28pt;
+    font-weight: bold;
+    margin-bottom: 5mm;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    color: #1a1a2e;
+  }
+
+  .title-page .subtitle {
+    font-size: 13pt;
+    color: #6b7280;
+    margin-bottom: 12mm;
+    font-weight: 300;
+  }
+
+  .title-page .url {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-bottom: 15mm;
+    padding: 4mm 8mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    background: #faf9f7;
+  }
+
+  .title-page .score-box {
+    background: #faf9f7;
+    border: 2px solid #d6d3cc;
+    border-radius: 12px;
+    padding: 6mm 12mm;
+    margin-bottom: 15mm;
+  }
+
+  .title-page .score-number {
+    font-size: 42pt;
+    font-weight: bold;
+    color: #1e3a5f;
+    line-height: 1;
+  }
+
+  .title-page .score-label {
+    font-size: 10pt;
+    color: #6b7280;
+    margin-top: 2mm;
+  }
+
+  .title-page .meta {
+    font-size: 9pt;
+    color: #6b7280;
+    margin-top: 8mm;
+    padding-top: 5mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .title-page .meta span {
+    margin: 0 8px;
+  }
+
+  .toc-page {
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: #1e3a5f;
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #1e3a5f;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    margin: 0;
+    padding: 0.8mm 0;
+  }
+
+  .toc-list a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .toc-list a::after {
+    content: " " leader(dotted) " " target-counter(attr(href), page);
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 11pt;
+    padding-top: 3.5mm;
+    color: #0f172a;
+    page-break-after: avoid;
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: #475569;
+  }
+
+  .toc-note {
+    margin-top: 8mm;
+    font-size: 9pt;
+    color: #64748b;
+  }
+
+  .toc-score {
+    display: inline-block;
+    padding: 0 2mm;
+    border-radius: 10px;
+    font-size: 8pt;
+    line-height: 1.5;
+    font-weight: bold;
+    color: white;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  div.section {
+    page-break-before: always;
+  }
+
+  div.section[data-flow="continue"] {
+    page-break-before: auto;
+    margin-top: 8mm;
+  }
+
+  div.section[data-flow="continue"] > p:last-child {
+    page-break-before: avoid;
+  }
+
+  .section-header {
+    background: #faf9f7;
+    border-left: 4px solid #1e3a5f;
+    padding: 5mm 6mm;
+    margin-bottom: 6mm;
+    page-break-after: avoid;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: #0f172a;
+    margin-bottom: 1mm;
+    string-set: section content();
+  }
+
+  div.section[data-flow="continue"] .section-header {
+    padding: 3mm 6mm;
+    margin-bottom: 4mm;
+  }
+
+  div.section[data-flow="continue"] > table {
+    margin-bottom: 4mm;
+  }
+
+  .section-header .section-score {
+    font-size: 12pt;
+    font-weight: bold;
+    float: right;
+    margin-top: -6mm;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: #1e3a5f;
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid #d6d3cc;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: #334155;
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: #334155;
+  }
+
+  .highlight {
+    background: #fef3c7;
+    border-left: 3px solid #d4740e;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .critical-box {
+    background: #fef2f2;
+    border-left: 3px solid #c53030;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .success-box {
+    background: #f0fdf4;
+    border-left: 3px solid #2d6a4f;
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+    font-size: 9.5pt;
+  }
+
+  .critical-box ol, .success-box ol {
+    margin-left: 5mm;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead th {
+    background: #f7f6f3;
+    color: #0f172a;
+    font-weight: bold;
+    padding: 3mm 4mm;
+    text-align: left;
+    border-bottom: 2px solid #d6d3cc;
+    font-size: 9pt;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #fdfcfa;
+  }
+
+  tbody tr {
+    page-break-inside: avoid;
+  }
+
+  tbody tr:first-child:not(:last-child) {
+    page-break-after: avoid;
+  }
+
+  tbody tr:last-child:not(:first-child) {
+    page-break-before: avoid;
+  }
+
+  .many-columns thead th, .many-columns tbody td {
+    padding-left: 2mm;
+    padding-right: 2mm;
+  }
+
+  .status-pass {
+    color: #2d6a4f;
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: #c53030;
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: #d4740e;
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  .severity {
+    display: inline-block;
+    padding: 0 1.6mm;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-size: 8pt;
+    line-height: 1.5;
+    font-weight: bold;
+    color: #475569;
+  }
+
+  .severity.critical {
+    background: #c53030;
+    border-color: #c53030;
+    color: white;
+  }
+
+  .severity.high {
+    background: #f0a35e;
+    border-color: #d4740e;
+    color: #1a1a2e;
+  }
+
+  .severity.medium {
+    background: white;
+    border-color: #1e3a5f;
+    color: #1e3a5f;
+  }
+
+  .severity.low {
+    background: white;
+    border-color: #cbd5e1;
+  }
+
+  .severity.info {
+    padding: 0;
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  .metric-card {
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  .action-item, .roadmap-phase, .highlight, .critical-box, .success-box {
+    box-decoration-break: clone;
+  }
+
+  .action-item {
+    background: #faf9f7;
+    border-radius: 4px;
+    padding: 3mm 4mm 0 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+    overflow-wrap: anywhere;
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: #fdf2f2;
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: #fdf8ef;
+  }
+
+  .action-item.medium {
+    border-left-color: #1e3a5f;
+    background: #f0f4f8;
+  }
+
+  .action-item.low {
+    border-left-color: #94a3b8;
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item p, .action-item ul {
+    margin-bottom: 1.5mm;
+    widows: 1;
+  }
+
+  .action-item li {
+    margin-bottom: 0.5mm;
+  }
+
+  .action-item > :last-child {
+    margin-bottom: 0;
+    padding-bottom: 3mm;
+  }
+
+  .action-item a {
+    color: #1e3a5f;
+  }
+
+  .action-item a[href^="#finding-"]::after {
+    content: " (page " target-counter(attr(href), page) ")";
+  }
+
+  .action-item .effort, .roadmap-phase .effort {
+    font-size: 8.5pt;
+    color: #64748b;
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: #1e3a5f; }
+  .priority-low { background: #94a3b8; }
+
+  .code-block {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #d6d3cc;
+    margin: 5mm 0;
+  }
+
+  div.section > .divider:last-child {
+    display: none;
+  }
+
+  .roadmap-phase {
+    background: #faf9f7;
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid #d6d3cc;
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: #1e3a5f;
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+
+  .roadmap-phase .place {
+    display: block;
+    page-break-before: avoid;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  .data-freshness {
+    font-size: 8pt;
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid #d6d3cc;
+  }
+
+  .screen-start {
+    display: none;
+  }
+
+  @media screen {
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+
+    p, li {
+      max-width: 40rem;
+    }
+
+    .title-page {
+      width: auto;
+      height: auto;
+      padding: 1.25rem 0 0;
+      border-top-width: 6px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1.5rem;
+      justify-content: stretch;
+      align-items: start;
+      text-align: left;
+    }
+
+    .title-page > * {
+      grid-column: 1;
+    }
+
+    .title-page .badge {
+      justify-self: start;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.875rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+    }
+
+    .title-page h1 {
+      margin-bottom: 0.25rem;
+      font-size: 2.125rem;
+      overflow-wrap: anywhere;
+    }
+
+    .title-page .subtitle {
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .title-page .score-box {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      margin: 0;
+      padding: 0.875rem 1.25rem;
+      text-align: center;
+    }
+
+    .title-page .score-number {
+      font-size: 2.75rem;
+    }
+
+    .title-page .score-number span {
+      font-size: 1.25rem !important;
+      color: #64748b !important;
+    }
+
+    .title-page .score-label {
+      margin-top: 0.25rem;
+      font-size: 0.875rem;
+    }
+
+    .title-page .meta {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 0.9375rem;
+    }
+
+    .title-page .meta span {
+      margin: 0 1rem 0 0;
+    }
+
+    .screen-start {
+      display: block;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #d6d3cc;
+    }
+
+    .screen-start h2 {
+      margin: 0.75rem 0 0.5rem;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      color: #1e3a5f;
+    }
+
+    .screen-start p {
+      margin-bottom: 0.5rem;
+    }
+
+    .screen-start ol {
+      list-style: none;
+      margin: 0 0 0.75rem;
+    }
+
+    .screen-start li {
+      max-width: none;
+      margin: 0 0 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-left: 4px solid #64748b;
+      border-radius: 4px;
+      background: #faf9f7;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .screen-start li.critical { border-left-color: #c53030; background: #fdf2f2; }
+    .screen-start li.high { border-left-color: #d4740e; background: #fdf8ef; }
+    .screen-start li.medium { border-left-color: #1e3a5f; background: #f0f4f8; }
+
+    .screen-start a {
+      color: #1e3a5f;
+      font-weight: bold;
+    }
+
+    .screen-start .about {
+      display: block;
+      color: #475569;
+      font-size: 0.9375rem;
+    }
+
+    .screen-start .limits {
+      color: #475569;
+      font-size: 0.9375rem;
+    }
+
+    .toc-page, div.section {
+      margin-top: 2.5rem;
+      padding-top: 0 !important;
+    }
+
+    .toc-page h2 {
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      font-size: 1.375rem;
+    }
+
+    .toc-list li {
+      max-width: none;
+      padding: 0.25rem 0;
+    }
+
+    .toc-list a:hover, .toc-list a:focus-visible {
+      text-decoration: underline;
+    }
+
+    .toc-list li.toc-section {
+      padding-top: 0.5rem;
+      font-size: 1.0625rem;
+    }
+
+    .toc-list li.toc-sub {
+      padding-left: 1.25rem;
+      font-size: 0.9375rem;
+    }
+
+    .toc-score {
+      font-size: 0.875rem;
+    }
+
+    .section-header {
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      padding: 0.875rem 1rem;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+
+    .section-header .section-score {
+      float: none;
+      margin: 0.25rem 0 0;
+      font-size: 1.125rem;
+    }
+
+    h3 {
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.375rem;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    ul, ol {
+      margin-left: 1.25rem;
+    }
+
+    .action-item, .roadmap-phase, .highlight, .critical-box, .success-box {
+      margin: 0.75rem 0;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .action-item p, .action-item ul {
+      margin-bottom: 0.5rem;
+    }
+
+    .action-item > :last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .severity {
+      font-size: 0.8125rem;
+      padding: 0 0.5rem;
+    }
+
+    div.section[data-flow="continue"] > p:last-child {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h2:target, h3:target {
+      scroll-margin-top: 1rem;
+    }
+
+    .action-item:target {
+      outline: 2px solid #1e3a5f;
+      outline-offset: 2px;
+    }
+
+    .roadmap-phase ul {
+      margin: 0.5rem 0 0 1.25rem;
+    }
+
+    .roadmap-phase li {
+      font-size: 1rem;
+    }
+
+    .action-item .effort, .roadmap-phase .place, .priority-tag, .chart-caption, .data-freshness {
+      font-size: 0.875rem;
+    }
+
+    code, pre, .code-block {
+      font-size: 0.875rem !important;
+      overflow-wrap: anywhere;
+    }
+
+    div.section > p[style] {
+      color: #64748b !important;
+      font-size: 0.875rem !important;
+    }
+
+    .table-scroll {
+      max-width: 100%;
+      margin: 0.75rem 0 1.25rem;
+      overflow-x: auto;
+    }
+
+    .table-scroll table {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+
+    .table-scroll thead th {
+      padding: 0.5rem 0.625rem;
+      font-size: 0.9375rem;
+    }
+
+    .table-scroll tbody td {
+      max-width: 22rem;
+      padding: 0.5rem 0.625rem;
+      font-size: 0.9375rem !important;
+      word-break: normal !important;
+      overflow-wrap: break-word;
+    }
+
+    .metric-card {
+      height: 100%;
+      margin: 0;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .metric-card .value {
+      font-size: 1.5rem;
+    }
+
+    .metric-card .label {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+    }
+
+    .chart-container img, .chart-half img {
+      max-height: none;
+    }
+  }
+
+  @media screen and (max-width: 40rem) {
+    .title-page {
+      display: block;
+      padding-top: 0.875rem;
+    }
+
+    .title-page .badge {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .title-page h1 {
+      font-size: 1.625rem;
+    }
+
+    .title-page .score-box {
+      display: flex;
+      align-items: baseline;
+      gap: 0.625rem;
+      width: fit-content;
+      margin: 0.5rem 0;
+      padding: 0.375rem 0.75rem;
+    }
+
+    .title-page .score-number {
+      font-size: 1.875rem;
+    }
+
+    .title-page .score-label {
+      margin: 0;
+    }
+
+    .two-col, .four-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .four-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two-col .col, .four-col .col {
+      display: block;
+      padding: 0;
+    }
+
+    .chart-container img {
+      width: 100% !important;
+    }
+
+    .chart-half {
+      display: block;
+      width: 100%;
+    }
+
+    .table-scroll table {
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .table-scroll thead th, .table-scroll tbody td {
+      max-width: 10rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="sample-bar"><span><b>Sample report.</b> This is a test site with planted bugs, its addresses do not open.</span><a href="https://github.com/Fahrad20/Searchwright#request-an-audit">Request an audit</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></div>
+<main>
+
+<div class="title-page">
+  <div class="badge">Full SEO Audit Report</div>
+  <h1>test-site.example</h1>
+  <div class="subtitle">Prepared by Searchwright</div>
+  <div class="score-box">
+    <div class="score-number">75<span style="font-size: 20pt; color: #94a3b8;">/100</span></div>
+    <div class="score-label">SEO Health Score</div>
+  </div>
+  <div class="meta">
+    <span>December 26, 2026</span>
+    <span>Full Audit</span>
+  </div>
+</div>
+
+<div class="screen-start">
+  <p>Pages read: 132, addresses known: 142.</p>
+  <h2>Main Problems</h2>
+  <ol>
+    <li class="critical"><a href="#finding-1">Noindex robots tag</a><span class="about">Critical &middot; Addresses with the problem: 2 of 132 checked.</span></li>
+    <li class="critical"><a href="#finding-2">Noindex in X-Robots-Tag</a><span class="about">Critical &middot; Addresses with the problem: 1 of 132 checked.</span></li>
+    <li class="high"><a href="#finding-6">Canonical outside the head</a><span class="about">High &middot; Addresses with the problem: 1 of 132 checked.</span></li>
+  </ol>
+  <p><strong>All findings: 90</strong> (Critical: 2 &middot; High: 11 &middot; Medium: 42 &middot; Low: 27 &middot; Info: 8)</p>
+  <p class="limits">Closed by robots.txt and not read: 1. No usable answer (timeout, 429 or 5xx): 1. Checks that did not run: 37. Not scored: Performance (CWV). The audit engine alone: no specialist agent added findings.</p>
+</div>
+
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><a href="#section-1">1. Executive Summary</a></li>
+    <li class="toc-sub"><a href="#section-1-1">What to Do First</a></li>
+    <li class="toc-section"><a href="#section-2">2. Audit Categories</a></li>
+    <li class="toc-sub"><a href="#section-2-1">2.1 Technical SEO <span class="toc-score score-bad">20</span></a></li>
+    <li class="toc-sub"><a href="#section-2-2">2.2 Content Quality <span class="toc-score score-good">93</span></a></li>
+    <li class="toc-sub"><a href="#section-2-3">2.3 On-Page SEO <span class="toc-score score-good">85</span></a></li>
+    <li class="toc-sub"><a href="#section-2-4">2.4 Schema / Structured Data <span class="toc-score score-good">98</span></a></li>
+    <li class="toc-sub"><a href="#section-2-5">2.5 Images <span class="toc-score score-good">97</span></a></li>
+    <li class="toc-sub"><a href="#section-2-6">2.6 Internal Link Weight</a></li>
+    <li class="toc-sub"><a href="#section-2-7">2.7 URL Templates</a></li>
+    <li class="toc-sub"><a href="#section-2-8">2.8 Variants of One Address</a></li>
+    <li class="toc-sub"><a href="#section-2-9">2.9 Addresses With Parameters</a></li>
+    <li class="toc-sub"><a href="#section-2-10">2.10 Before and After JavaScript</a></li>
+    <li class="toc-section"><a href="#section-3">3. Action Plan</a></li>
+    <li class="toc-section"><a href="#section-4">4. Data Sources &amp; Methodology</a></li>
+  </ul>
+</div>
+
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-1">1. Executive Summary</h2>
+  </div>
+
+  <p>This report presents a comprehensive SEO audit of <strong>test-site.example</strong>, generated on December 26, 2026. It measured: Technical SEO, Content Quality, On-Page SEO, Schema / Structured Data, AI Search Readiness, Images.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">75/100</div>
+        <div class="label">SEO Health Score</div>
+      </div>
+
+    </div>
+  </div>
+
+  <h3 id="section-1-1">What to Do First</h3>
+  <p>Pages read: 132, addresses known: 142. Closed by robots.txt and not read: 1. No usable answer (timeout, 429 or 5xx): 1. Checks that did not run: 37. Not scored: Performance (CWV). The audit engine alone: no specialist agent added findings.</p>
+  <div class="action-item critical">
+    <h4>Noindex robots tag <span class="severity critical">Critical</span></h4>
+    <p>A robots meta tag asks search engines not to index this page. Confirm this is intended. Addresses with the problem: 2 of 132 checked. No shared cause is visible: each address may have a cause of its own.</p>
+    <p>Why here: important pages cannot be in search: /defects/noindex-in-sitemap/ (in the sitemap); 2 addresses; a change on every address.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code></li>
+      <li><code>/defects/noindex/</code></li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove noindex from the robots meta tag if the page should appear in search.</p>
+    <p><a href="#finding-1">Finding 1: addresses, evidence and fix</a></p>
+  </div>
+  <div class="action-item critical">
+    <h4>Noindex in X-Robots-Tag <span class="severity critical">Critical</span></h4>
+    <p>The X-Robots-Tag response header asks search engines not to index this page. Confirm this is intended. Addresses with the problem: 1 of 132 checked.</p>
+    <p>Why here: 1 address; one edit is probably enough.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-header/</code></li>
+    </ul>
+    <p><strong>Recommendation:</strong> Stop sending noindex in the X-Robots-Tag header if the page should appear in search.</p>
+    <p><a href="#finding-2">Finding 2: addresses, evidence and fix</a></p>
+  </div>
+  <div class="action-item high">
+    <h4>Canonical outside the head <span class="severity high">High</span></h4>
+    <p>The canonical link stands after the end of &lt;head&gt;, in the body. Google accepts rel=canonical only inside &lt;head&gt;, so this page has no canonical for Google. A framework that streams metadata (Next.js) writes it there for browsers and for crawlers it does not recognise. Addresses with the problem: 1 of 132 checked.</p>
+    <p>Why here: 1 address; one edit is probably enough.</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code></li>
+    </ul>
+    <p><strong>Recommendation:</strong> Print the canonical inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent.</p>
+    <p><a href="#finding-6">Finding 6: addresses, evidence and fix</a></p>
+  </div>
+  <p><strong>All findings: 90</strong> (Critical: 2 &middot; High: 11 &middot; Medium: 42 &middot; Low: 27 &middot; Info: 8)</p>
+
+  <div class="success-box">
+    <strong>Quick Wins:</strong>
+    <ol>
+      <li>Canonical outside the head: Print the canonical inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent.</li>
+      <li>Canonical to a page that does not load: Point the canonical at an address that answers 200.</li>
+      <li>Missing title: Add a title element that names the page in the words a searcher would use.</li>
+      <li>Duplicate titles: Give each page its own title.</li>
+      <li>Missing H1: Add one H1 that names the page.</li>
+    </ol>
+  </div>
+
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-2">2. Audit Categories</h2>
+  </div>
+
+  <p><strong>How the score is computed:</strong> Each category starts at 100. A finding subtracts its severity penalty times the square root of the share of pages it affects. The Health Score is the weighted average of the measured categories; a Critical finding caps it at 100 minus the percentage of pages it affects.</p>
+  <p><strong>Not scored:</strong> Performance (CWV) (10%). No check of these categories ran, so they count neither for nor against the score.</p>
+  <h3 id="section-2-1" data-score="20">2.1 Technical SEO</h3>
+  <p><strong>Score:</strong> <span class="status-fail">20/100</span> (checks run: 68)</p>
+  <h4>What Works</h4>
+  <ul>
+    <li>10 of 68 checks found nothing to fix.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item critical" id="finding-1">
+    <h4>Noindex robots tag <span class="severity critical">Critical</span></h4>
+    <p>A robots meta tag asks search engines not to index this page. Confirm this is intended.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code>: meta robots: noindex</li>
+      <li><code>/defects/noindex/</code>: meta robots: noindex, follow</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove noindex from the robots meta tag if the page should appear in search.</p>
+  </div>
+  <div class="action-item critical" id="finding-2">
+    <h4>Noindex in X-Robots-Tag <span class="severity critical">Critical</span></h4>
+    <p>The X-Robots-Tag response header asks search engines not to index this page. Confirm this is intended.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-header/</code>: X-Robots-Tag: noindex</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Stop sending noindex in the X-Robots-Tag header if the page should appear in search.</p>
+  </div>
+  <div class="action-item high" id="finding-3">
+    <h4>Canonical points to another page <span class="severity high">High</span></h4>
+    <p>The canonical names a different URL, so this page asks search engines to index that URL instead. Confirm this is intended.</p>
+    <p><strong>Affected:</strong> 4 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/coffee/ethiopia-yirgacheffe/sample-pack/</code>: canonical http://test-site.example/coffee/ethiopia-yirgacheffe/ vs page http://test-site.example/coffee/ethiopia-yirgacheffe/sample... (a trailing slash difference alone is tolerated)</li>
+      <li><code>/defects/canonical-chain/</code>: canonical http://test-site.example/coffee/ethiopia-yirgacheffe/sample... vs page http://test-site.example/defects/canonical-chain/ (a trailing slash difference alone is tolerated)</li>
+      <li><code>/defects/canonical-to-broken/</code>: canonical http://test-site.example/gone/ vs page http://test-site.example/defects/canonical-to-broken/ (a trailing slash difference alone is tolerated)</li>
+      <li><code>/defects/canonical-to-redirect/</code>: canonical http://test-site.example/old-coffee/ vs page http://test-site.example/defects/canonical-to-redirect/ (a trailing slash difference alone is tolerated)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point the canonical at this page, or confirm that the other address is the one to index.</p>
+  </div>
+  <div class="action-item high" id="finding-4">
+    <h4>Broken internal links <span class="severity high">High</span></h4>
+    <p>Internal links lead to addresses that do not load: they answer with an error or never finish redirecting. Visitors and crawlers reach a dead end.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-links/</code>: 2 link(s): /api/status (HTTP 500), /guides/burr-grinders/ (HTTP 404)</li>
+      <li><code>/defects/redirect-loop/</code>: 1 link(s): /loop/a (redirect loop)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point each link at a page that answers 200, or remove it.</p>
+  </div>
+  <div class="action-item high" id="finding-5">
+    <h4>Redirect made by a script <span class="severity high">High</span></h4>
+    <p>The page answers 200 and a script then sends the visitor to another address (a Next.js redirect() made while the page was streaming). Google sees it only when rendering succeeds, and crawlers that run no JavaScript never do.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-loop/</code>: Next.js redirect to http://test-site.example/defects/canonical-loop/contacts/ (status 307 meant, 200 served)</li>
+      <li><code>/defects/javascript-redirect/</code>: Next.js redirect to http://test-site.example/coffee/ (status 307 meant, 200 served)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Redirect on the server with 301 or 308, for example in the framework&#x27;s redirect rules or middleware, before the page starts streaming.</p>
+  </div>
+  <div class="action-item high" id="finding-6">
+    <h4>Canonical outside the head <span class="severity high">High</span></h4>
+    <p>The canonical link stands after the end of &lt;head&gt;, in the body. Google accepts rel=canonical only inside &lt;head&gt;, so this page has no canonical for Google. A framework that streams metadata (Next.js) writes it there for browsers and for crawlers it does not recognise.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code>: canonical at byte 2787, &lt;head&gt; ends at byte 375</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Print the canonical inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent.</p>
+  </div>
+  <div class="action-item high" id="finding-7">
+    <h4>Canonical that redirects back <span class="severity high">High</span></h4>
+    <p>The canonical names an address that redirects, over HTTP or by a script, back to this page. No address answers 200 without sending the visitor on, so search engines get no page to index for this content.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-loop/contacts/</code>: canonical /defects/canonical-loop/ leads back to this page: /defects/canonical-loop/ -&gt; /defects/canonical-loop/contacts/ (script)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Pick one address for the content: let it answer 200, redirect the other one to it on the server with 301 or 308, and point the canonical of both at it.</p>
+  </div>
+  <div class="action-item high" id="finding-8">
+    <h4>Canonical to a page that does not load <span class="severity high">High</span></h4>
+    <p>The canonical names an address that does not load, so the page asks search engines to index nothing.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-to-broken/</code>: canonical /gone/ answers HTTP 404</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point the canonical at an address that answers 200.</p>
+  </div>
+  <div class="action-item high" id="finding-9">
+    <h4>HTML larger than 2 MB <span class="severity high">High</span></h4>
+    <p>The HTML is larger than 2 MB. Googlebot reads only the first 2 MB of an HTML file, measured before compression, so content after that point is not considered for indexing.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/html-over-2mb/</code>: 2052938 bytes of HTML</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Move inline scripts, styles and data out of the HTML document.</p>
+  </div>
+  <div class="action-item high" id="finding-10">
+    <h4>Redirect loop <span class="severity high">High</span></h4>
+    <p>Redirects lead back to an address already visited, so the page never loads.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/loop/a</code>: /loop/a -&gt; /loop/b -&gt; /loop/a</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Break the loop: make one address answer 200 and redirect the others to it.</p>
+  </div>
+  <div class="action-item high" id="finding-11">
+    <h4>Frames <span class="severity high">High</span></h4>
+    <p>The page uses frames. Content inside frames is hard for search engines to attribute to this URL.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: 3 &lt;frameset&gt; or &lt;frame&gt; element(s)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Replace the frameset with one HTML document.</p>
+  </div>
+  <div class="action-item medium" id="finding-14">
+    <h4>Broken scripts or stylesheets <span class="severity medium">Medium</span></h4>
+    <p>Scripts or stylesheets of the page do not exist: the server answers 404 or 410. The page is shown without what they add (layout, menu, form), to visitors and to search engines that render it. Files that answered anything else (403, 429, no answer) are not counted.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-script/</code>: 1 file(s): /static/gone/menu.js (HTTP 404)</li>
+      <li><code>/defects/broken-stylesheet/</code>: 1 file(s): /static/gone/theme.css (HTTP 404)</li>
+    </ul>
+    <p><strong>Evidence:</strong> 2 file(s) gone: /static/gone/menu.js (HTTP 404) on 1 page(s), /static/gone/theme.css (HTTP 404) on 1 page(s)</p>
+    <p><strong>Recommendation:</strong> Put each file back at its address, point the tag at the current build of the file, or remove the tag.</p>
+  </div>
+  <div class="action-item medium" id="finding-15">
+    <h4>URL with parameters <span class="severity medium">Medium</span></h4>
+    <p>The URL has query parameters other than tracking parameters. Parameters can create duplicate versions of the same page.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/url-parameters/?color=red</code>: parameters: color (tracking parameters are ignored)</li>
+      <li><code>/shop/beans/?roast=dark</code>: parameters: roast (tracking parameters are ignored)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Link to a clean address and set the canonical to it.</p>
+  </div>
+  <div class="action-item medium" id="finding-16">
+    <h4>Canonical chain <span class="severity medium">Medium</span></h4>
+    <p>The canonical names a page whose own canonical points somewhere else. Search engines may ignore a canonical that is not final.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-chain/</code>: canonical /coffee/ethiopia-yirgacheffe/sample-pack/ has its own canonical, /coffee/ethiopia-yirgacheffe/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point the canonical at the page that is canonical itself.</p>
+  </div>
+  <div class="action-item medium" id="finding-17">
+    <h4>Canonical to a redirect <span class="severity medium">Medium</span></h4>
+    <p>The canonical names an address that redirects. Name the final address so the signal is clear.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/canonical-to-redirect/</code>: canonical /old-coffee/ redirects to /coffee/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point the canonical at the final address.</p>
+  </div>
+  <div class="action-item medium" id="finding-18">
+    <h4>Conflicting character encodings <span class="severity medium">Medium</span></h4>
+    <p>The Content-Type response header and the meta tag declare different character encodings.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/charset-mismatch/</code>: meta charset utf-8, Content-Type header charset iso-8859-1</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Declare the same encoding in the Content-Type header and in the meta tag.</p>
+  </div>
+  <div class="action-item medium" id="finding-19">
+    <h4>Clean-param merges pages with different content <span class="severity medium">Medium</span></h4>
+    <p>A Clean-param rule tells Yandex to drop a query parameter, but the address with the parameter shows a different page (another title, H1 or language, other cards or another main text) than the address without it. Yandex reads the two as one address, so the page the parameter leads to can fall out of Yandex search.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/shop/beans/?roast=dark</code>: Clean-param: roast /shop/ drops roast: Yandex reads this address as /shop/beans/, but the pages differ in title (&quot;Dark roast beans notes by Northern Roast&quot;, &quot;Coffee beans notes by Northern Roast&quot;)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove the parameter from the Clean-param rule, or narrow its path prefix, so Yandex keeps the addresses whose content differs.</p>
+  </div>
+  <div class="action-item medium" id="finding-20">
+    <h4>First image is lazy loaded <span class="severity medium">Medium</span></h4>
+    <p>The first image in the main content is lazy loaded. It is often the largest paint, and lazy loading delays it.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/first-image-lazy/</code>: loading=&quot;lazy&quot; on /static/roaster.svg</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove loading=&quot;lazy&quot; from the first image in the main content.</p>
+  </div>
+  <div class="action-item medium" id="finding-21">
+    <h4>Hreflang link to a page outside the index <span class="severity medium">Medium</span></h4>
+    <p>The page names a language version at an address that redirects, does not load, is closed to search crawlers in robots.txt, asks not to be indexed or names another page as its canonical. That address is not the one search engines index and show, so the version is linked through an address they drop, and its return link cannot be confirmed there.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-to-redirect/</code>: 1 alternate(s): de -&gt; /old-coffee/ (redirects to /coffee/)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Point the hreflang link at the final, indexable, canonical address of that language version.</p>
+  </div>
+  <div class="action-item medium" id="finding-22">
+    <h4>One hreflang code for several addresses <span class="severity medium">Medium</span></h4>
+    <p>One hreflang code names more than one address on the page, so search engines cannot tell which version is meant for that language and region.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-duplicate-code/</code>: en: 2 different addresses</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Give each language and region one address on the page: remove the extra links or correct their codes.</p>
+  </div>
+  <div class="action-item medium" id="finding-23">
+    <h4>Hreflang code search engines do not read <span class="severity medium">Medium</span></h4>
+    <p>An hreflang value is not a code Google reads: a two-letter ISO 639-1 language, then optionally an ISO 15924 script and an ISO 3166-1 country code, or x-default. A country code in place of the language (&quot;kz&quot;, &quot;ua&quot;) and a region that is not a country (&quot;UK&quot;, &quot;EU&quot;, &quot;419&quot;) are the usual slips. Search engines ignore a link they cannot read.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/код-страны/</code>: &quot;kz&quot; is a country code, not a language: the language is probably &quot;kk&quot; (&quot;kk-KZ&quot; for it in that country)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write each hreflang value as a two-letter ISO 639-1 language, optionally followed by an ISO 15924 script and an ISO 3166-1 country (kk-KZ, en-GB, zh-Hant-TW), or x-default.</p>
+  </div>
+  <div class="action-item medium" id="finding-24">
+    <h4>Hreflang without a self reference <span class="severity medium">Medium</span></h4>
+    <p>The page has hreflang links but none of them points to the page itself. Hreflang sets should include a self reference.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-missing-self/</code>: 1 hreflang link(s) (ru), none points to http://test-site.example/defects/hreflang-missing-self/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add an hreflang link that points to the page itself.</p>
+  </div>
+  <div class="action-item medium" id="finding-25">
+    <h4>Hreflang link without a return link <span class="severity medium">Medium</span></h4>
+    <p>The page names another page as its language version, and that page does not name it back. Google ignores hreflang links that are not confirmed from both sides, so neither page is shown as the other&#x27;s version.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-no-return/</code>: 1 alternate(s) do not name this page back: ru -&gt; /ru/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Make every page of a language set name all the others and itself with the same addresses, or remove the link to a page that is not a version of this one.</p>
+  </div>
+  <div class="action-item medium" id="finding-26">
+    <h4>Unencoded link paths on a page in a legacy encoding <span class="severity medium">Medium</span></h4>
+    <p>The page is not in UTF-8, and some of its links write letters outside ASCII in the path as is. Browsers request such a path in UTF-8, while Yandex says its robot keeps a link in the encoding of the page that holds it, so Yandex can be sent to an address the site does not answer.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/кодировка-ссылок/</code>: page in windows-1251, 2 link(s) with letters outside ASCII in the path: /ru/кофе/, /ru/обжарка/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write those link paths percent-encoded in UTF-8 (/%D0%BA%D0%BE%D1%84%D0%B5/ for /кофе/), or serve the pages in UTF-8.</p>
+  </div>
+  <div class="action-item medium" id="finding-27">
+    <h4>Meta refresh redirect <span class="severity medium">Medium</span></h4>
+    <p>The page redirects with a meta refresh. Google follows it, but a server side 301 or 308 redirect is the more reliable choice.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/meta-refresh/</code>: content=&quot;0; url=/coffee/&quot;</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Replace the meta refresh with a server-side 301 or 308 redirect.</p>
+  </div>
+  <div class="action-item medium" id="finding-28">
+    <h4>Address mirrors serve the same page <span class="severity medium">Medium</span></h4>
+    <p>Another form of the page&#x27;s address (with or without the trailing slash, with or without www, over http or https) answers with the same page instead of redirecting to it. Search engines get two addresses for one page and choose which one to show themselves.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/gift-cards/</code>: /gift-cards (trailing slash form) answers HTTP 200 with the same title and H1, and its canonical names itself</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Redirect every other form of the address to the page with a 301, path and query kept, in the server or framework rule that serves both.</p>
+  </div>
+  <div class="action-item medium" id="finding-29">
+    <h4>Address mirrors redirect to the wrong page <span class="severity medium">Medium</span></h4>
+    <p>Another form of the page&#x27;s address (with or without the trailing slash, with or without www, over http or https) redirects, but not to this page: links to that form land somewhere else or nowhere.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/workshops/</code>: /workshops (trailing slash form) redirects to / (HTTP 200)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Make the redirect rule keep the path and query, so each form of an address lands on the same page in one 301.</p>
+  </div>
+  <div class="action-item medium" id="finding-30">
+    <h4>Missing canonical <span class="severity medium">Medium</span></h4>
+    <p>The page has no canonical link. Search engines then choose the preferred URL themselves.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-canonical/</code>: no &lt;link rel=&quot;canonical&quot;&gt; with an href</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add a self-referencing canonical link with the absolute address of the page.</p>
+  </div>
+  <div class="action-item medium" id="finding-31">
+    <h4>Missing character encoding <span class="severity medium">Medium</span></h4>
+    <p>No character encoding is declared for the document.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-charset/</code>: no meta charset and no charset in the Content-Type header</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Declare the encoding with &lt;meta charset=&quot;utf-8&quot;&gt; or in the Content-Type header.</p>
+  </div>
+  <div class="action-item medium" id="finding-32">
+    <h4>Missing viewport <span class="severity medium">Medium</span></h4>
+    <p>The page has no viewport meta tag, so phones render it zoomed out.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-viewport/</code>: no &lt;meta name=&quot;viewport&quot;&gt;</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;.</p>
+  </div>
+  <div class="action-item medium" id="finding-33">
+    <h4>Page-wide nofollow <span class="severity medium">Medium</span></h4>
+    <p>The page asks search engines not to follow any of its links. Confirm this is intended.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/nofollow/</code>: meta robots: index, nofollow</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove nofollow from the page-level robots rule unless no link on the page should be followed.</p>
+  </div>
+  <div class="action-item medium" id="finding-34">
+    <h4>Orphan pages <span class="severity medium">Medium</span></h4>
+    <p>The page is listed in the sitemap, but no path of internal links leads to it from the start page.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/landing/spring-sale/</code>: listed in the sitemap, reached by no internal link path</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Link to the page from a related page, or take it out of the sitemap.</p>
+  </div>
+  <div class="action-item medium" id="finding-35">
+    <h4>Redirect chain <span class="severity medium">Medium</span></h4>
+    <p>An address redirects more than once before it reaches a page. Every extra hop slows the visit down, and a crawler may give up before the end of a long chain.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/old/a</code>: 3 redirects: /old/a -&gt; /old/b -&gt; /old/c -&gt; /coffee/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Redirect the first address straight to the final one.</p>
+  </div>
+  <div class="action-item medium" id="finding-36">
+    <h4>A crawler&#x27;s robots.txt group drops the shared rules <span class="severity medium">Medium</span></h4>
+    <p>robots.txt gives a search crawler a group of its own, and that group leaves out Disallow rules of the * group. A crawler with its own group ignores the * group entirely (a Yandex robot reads its own group, else the Yandex group, else *), so the addresses those rules close stay open to it.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: YandexBot reads the User-agent: Yandex group, which leaves open 3 rule(s) of the * group: Disallow: /private/, Disallow: /ru/черновики/, Disallow: /members/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Copy every Disallow rule that should hold for all crawlers into each group written for a single crawler, or remove that group.</p>
+  </div>
+  <div class="action-item medium" id="finding-37">
+    <h4>Sitemap lists noindex pages <span class="severity medium">Medium</span></h4>
+    <p>The sitemap lists a page that asks not to be indexed. The two signals contradict each other.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/noindex-in-sitemap/</code>: noindex in the robots meta tag or the X-Robots-Tag header</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Take the page out of the sitemap, or remove its noindex.</p>
+  </div>
+  <div class="action-item medium" id="finding-38">
+    <h4>Sitemap lists addresses that do not answer 200 <span class="severity medium">Medium</span></h4>
+    <p>The sitemap lists an address that redirects or does not load. A sitemap should list only the addresses to index.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/old-coffee/</code>: HTTP 301, redirects to /coffee/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> List only addresses that answer 200 in the sitemap.</p>
+  </div>
+  <div class="action-item low" id="finding-56">
+    <h4>Obsolete HTML tags <span class="severity low">Low</span></h4>
+    <p>The page uses HTML tags that are obsolete, such as &lt;center&gt; or &lt;font&gt;.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/deprecated-tags/</code>: &lt;center&gt;, &lt;font&gt;</li>
+      <li><code>/defects/frames/</code>: &lt;frame&gt;, &lt;frameset&gt;</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Replace obsolete tags with current HTML and CSS.</p>
+  </div>
+  <div class="action-item low" id="finding-57">
+    <h4>Internal links to redirects <span class="severity low">Low</span></h4>
+    <p>Internal links point at addresses that redirect. Each one costs visitors and crawlers an extra request.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/link-to-redirect/</code>: 1 link(s): /old-coffee/ redirects to /coffee/</li>
+      <li><code>/defects/redirect-chain/</code>: 1 link(s): /old/a redirects to /coffee/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Link straight to the final address.</p>
+  </div>
+  <div class="action-item low" id="finding-58">
+    <h4>Deeply nested DOM <span class="severity low">Low</span></h4>
+    <p>The DOM is nested more than 32 levels deep, which slows rendering (Lighthouse guidance).</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/deep-dom/</code>: 43 levels deep</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Flatten the markup: remove wrapper elements that carry no meaning.</p>
+  </div>
+  <div class="action-item low" id="finding-59">
+    <h4>Pages deep in the site <span class="severity low">Low</span></h4>
+    <p>The page is more than 3 clicks from the start page, so visitors and crawlers need many steps to reach it. This is a site structure heuristic, not a search engine rule.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/archive/2023/harvest/lot-notes/</code>: 4 clicks from the start page</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Link to the page from a hub closer to the start page.</p>
+  </div>
+  <div class="action-item low" id="finding-60">
+    <h4>No x-default in an hreflang set <span class="severity low">Low</span></h4>
+    <p>The page names versions for two or more languages or regions and no x-default, the version for visitors none of them matches. Google recommends x-default; it is not required.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/hreflang-missing-x-default/</code>: 2 versions (de, en), no x-default</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add an hreflang x-default link to the version for visitors whose language no version matches, usually a language selector or the main version, on every page of the set.</p>
+  </div>
+  <div class="action-item low" id="finding-61">
+    <h4>Links to addresses robots.txt blocks <span class="severity low">Low</span></h4>
+    <p>Internal links point at addresses that robots.txt disallows, so crawlers cannot follow them.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/link-to-blocked/</code>: 1 link(s): /private/report/ (disallowed for searchwright, googlebot)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove the link, or allow the address in robots.txt if it should be crawled.</p>
+  </div>
+  <div class="action-item low" id="finding-62">
+    <h4>Address mirrors redirect temporarily <span class="severity low">Low</span></h4>
+    <p>Another form of the page&#x27;s address (with or without the trailing slash, with or without www, over http or https) reaches the page through a temporary redirect (302, 303 or 307). A mirror is a permanent second address: Yandex asks for a 301 when a redirect is meant to stay, and Google reads a temporary redirect as a weaker sign of which address to show.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/tasting-room/</code>: /tasting-room (trailing slash form) reaches the page through HTTP 302, a temporary redirect</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Change the redirect from each other form of the address to a permanent one (301, or 308), path and query kept.</p>
+  </div>
+  <div class="action-item low" id="finding-63">
+    <h4>Missing doctype <span class="severity low">Low</span></h4>
+    <p>The document does not start with &lt;!doctype html&gt;, so browsers fall back to quirks mode.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-doctype/</code>: document starts with: &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;u</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Start the document with &lt;!doctype html&gt;.</p>
+  </div>
+  <div class="action-item low" id="finding-64">
+    <h4>Pages missing from the sitemap <span class="severity low">Low</span></h4>
+    <p>An indexable page that internal links reach is missing from the sitemap.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/not-in-sitemap/</code>: indexable, 2 click(s) from the start page, in no sitemap that was read</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add the page to the sitemap.</p>
+  </div>
+  <div class="action-item low" id="finding-65">
+    <h4>Clean-param rule Yandex cannot read <span class="severity low">Low</span></h4>
+    <p>A Clean-param line breaks the syntax Yandex documents: parameter names joined by &amp;, then an optional path prefix of A-Z, a-z, 0-9 and . - / * _, the rule at most 500 characters. Yandex cannot apply it, so the duplicate addresses it was meant to merge stay apart.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 1 rule(s): Clean-param: ref /promo?id (the path prefix uses characters Yandex does not allow there: ?)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Rewrite the rule as Clean-param: name1&amp;name2 /path-prefix, with the prefix in A-Z, a-z, 0-9 and . - / * _ only.</p>
+  </div>
+  <div class="action-item low" id="finding-66">
+    <h4>Robots rule with a slash misses the page <span class="severity low">Low</span></h4>
+    <p>A robots.txt Disallow rule ends with a slash, so it closes the folder and what is below it, but not the address without the slash, which answers 200 and can be indexed. Rules match the start of the path, so /page/ does not match /page. When the page itself was meant to be closed, write the rule without the slash, or with $ to close that address alone.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/members</code>: Disallow: /members/ (User-agent: *) does not match /members, which answered 200 and is indexable</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write the rule without the trailing slash (Disallow: /page), or with $ (Disallow: /page$) to close that one address, when the page was meant to be closed.</p>
+  </div>
+  <div class="action-item low" id="finding-67">
+    <h4>Cyrillic letters in robots.txt <span class="severity low">Low</span></h4>
+    <p>robots.txt has Cyrillic letters outside comments, which Yandex does not allow in the file. Write paths percent-encoded and domain names in punycode.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 1 line(s): Disallow: /ru/черновики/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write each path in its percent-encoded form and each domain name in punycode.</p>
+  </div>
+  <div class="action-item low" id="finding-68">
+    <h4>Double slash in URL <span class="severity low">Low</span></h4>
+    <p>The URL path has a double slash, which often creates accidental duplicate URLs.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects//double-slash/</code>: path /defects//double-slash/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Link to the address with single slashes and redirect the other form.</p>
+  </div>
+  <div class="action-item low" id="finding-69">
+    <h4>Latin and Cyrillic letters in one URL word <span class="severity low">Low</span></h4>
+    <p>A word in the URL mixes Latin and Cyrillic letters, which is usually a slip of the keyboard layout. It looks like the same word in one alphabet but is a different address, so a link typed from what people see leads nowhere.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/дефекты/кoфе-по-турецки/</code>: &quot;кoфе&quot; has Latin o among Cyrillic letters in path /ru/дефекты/кoфе-по-турецки/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write the word in one alphabet and redirect the old address to the corrected one with a 301.</p>
+  </div>
+  <div class="action-item low" id="finding-70">
+    <h4>Long URL <span class="severity low">Low</span></h4>
+    <p>The URL is longer than 100 characters. Long URLs are harder to share and may be truncated in results. This is a heuristic, not a search engine limit.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/url-too-long/long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long/</code>: 144 characters: http://test-site.example/defects/url-too-long/long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long-long/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Use a shorter address for new pages. Changing a live address needs a redirect.</p>
+  </div>
+  <div class="action-item low" id="finding-71">
+    <h4>Underscores in URL <span class="severity low">Low</span></h4>
+    <p>The URL path uses underscores. Hyphens are the usual word separator in URLs.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/under_score/</code>: path /defects/under_score/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Use hyphens in new addresses. Changing a live address needs a redirect.</p>
+  </div>
+  <div class="action-item low" id="finding-72">
+    <h4>Uppercase in URL <span class="severity low">Low</span></h4>
+    <p>The URL path has uppercase letters. URLs are case sensitive, so mixed case invites duplicates and broken links.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/Upper-Case/</code>: path /defects/Upper-Case/; the lowercase form answers 200 too (probed for this URL template: /defects/upper-case/)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Serve the page at one letter case: redirect the other form to it with 301 or 308, and point the canonical at it.</p>
+  </div>
+  <div class="action-item low" id="finding-73">
+    <h4>Element with many children <span class="severity low">Low</span></h4>
+    <p>One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/wide-dom/</code>: &lt;ul&gt; has 61 direct children</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Split or paginate the long list.</p>
+  </div>
+  <div class="action-item info" id="finding-83">
+    <h4>Possible error page that answers 200 <span class="severity info">Info</span></h4>
+    <p>The address answers 200, but the page looks like an error page: it says that there is no such page, or it is the page this site shows on addresses that answer 404. Google calls this a soft 404 and leaves such a page out of its index. This is a suspicion from the signs named in the evidence, not a verdict: Google decides from the page it rendered. Look at the address in Search Console (URL Inspection) first. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/soft-404/</code>: answers 200; title, H1: &quot;Page not found&quot;; 55 word(s) of text</li>
+      <li><code>/ru/дефекты/нет-страницы/</code>: answers 200; title, H1: &quot;Страница не найдена&quot;; 49 word(s) of text</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Open the address and look it up in Search Console (URL Inspection): when there is no such page, answer 404 or 410, or redirect with a 301 to the page that replaced it; when the page is real, let its title, H1 and text say what it is about.</p>
+  </div>
+  <div class="action-item info" id="finding-84">
+    <h4>HTML sent without compression <span class="severity info">Info</span></h4>
+    <p>The server sends the HTML of these pages as it is, though the request accepts compression. Browsers and Google&#x27;s crawlers read gzip and Brotli, which make HTML several times smaller, so the page arrives sooner. Pages under 14.6 KB are not named: they arrive in one round trip either way. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/plain-html/</code>: 36 KB of HTML sent without compression; gzip makes it 7 KB</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Turn on Brotli or gzip for text/html in the web server, the host or the CDN, and check that a proxy in front of it does not take the compression off.</p>
+  </div>
+  <div class="action-item info" id="finding-85">
+    <h4>robots.txt directive Yandex does not read <span class="severity info">Info</span></h4>
+    <p>robots.txt uses a directive Yandex does not read: Host (not among the directives Yandex supports; it takes the main address from redirects) or Crawl-delay in a group for Yandex (ignored since 2018-02-22; set the crawl rate in Yandex Webmaster instead). The line does no harm, and does nothing for Yandex.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/robots.txt</code>: 2 line(s): Host: http://test-site.example, Crawl-delay: 2 in the User-agent: yandex group</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Remove Host and the Crawl-delay of Yandex groups; redirect other addresses to the main one and set the crawl rate in Yandex Webmaster.</p>
+  </div>
+  <div class="action-item info" id="finding-86">
+    <h4>Cyrillic letters transliterated two ways in URLs <span class="severity info">Info</span></h4>
+    <p>Addresses spell a Cyrillic letter in Latin in more than one way, for example я as ya on most pages and ia on this one. Search engines read either spelling; the mix shows that addresses are typed by hand, so the address of the next page cannot be predicted from its heading. A consistency note, not a ranking rule.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/ru/кофе/braziliia-serrado/</code>: я written ia in braziliia (бразилия); 2 other page(s) write ya: /ru/кофе/kolumbiya-uila/, /ru/кофе/keniya-neri/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Pick one transliteration scheme for new addresses; change an existing address only with a 301 redirect from the old one.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-2" data-score="93">2.2 Content Quality</h3>
+  <p><strong>Score:</strong> <span class="status-pass">93/100</span> (checks run: 6)</p>
+  <h4>Findings</h4>
+  <div class="action-item high" id="finding-12">
+    <h4>Placeholder text <span class="severity high">High</span></h4>
+    <p>Placeholder text such as lorem ipsum was found in the visible content.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/placeholder-text/</code>: t before the coffee ships to customers. Lorem ipsum dolor sit amet.</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Replace the placeholder text with real content.</p>
+  </div>
+  <div class="action-item medium" id="finding-39">
+    <h4>Thin content <span class="severity medium">Medium</span></h4>
+    <p>The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.</p>
+    <p><strong>Affected:</strong> 5 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: 0 words of visible body text; 0 words after JavaScript</li>
+      <li><code>/defects/soft-404/</code>: 55 words of visible body text; 55 words after JavaScript</li>
+      <li><code>/defects/thin-content/</code>: 55 words of visible body text; 55 words after JavaScript</li>
+      <li><code>/ru/дефекты/мало-текста/</code>: 49 words of visible body text; 49 words after JavaScript</li>
+      <li><code>/ru/дефекты/нет-страницы/</code>: 49 words of visible body text; 49 words after JavaScript</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Expand the page until it fully answers what a visitor came for, or merge it into a fuller page.</p>
+  </div>
+  <div class="action-item medium" id="finding-40">
+    <h4>Title not reflected in the text <span class="severity medium">Medium</span></h4>
+    <p>Most significant words of the title do not appear in the visible page text.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-not-reflected/</code>: 0% of title terms found in the body; missing: download, pension, portal, quarterly, statement</li>
+      <li><code>/ru/дефекты/чужой-заголовок/</code>: 0% of title terms found in the body; missing: выписка, онлайн, пенсионный, счет</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write a title that describes what the page says.</p>
+  </div>
+  <div class="action-item medium" id="finding-41">
+    <h4>Description not reflected in the text <span class="severity medium">Medium</span></h4>
+    <p>Most significant words of the meta description do not appear in the visible page text.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/description-not-reflected/</code>: 0% of description terms found in the body; missing: download, pension, portal, quarterly, secure, statements</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write a meta description that sums up what the page says.</p>
+  </div>
+  <div class="action-item info" id="finding-87">
+    <h4>Pages with the same text <span class="severity info">Info</span></h4>
+    <p>Several indexable pages show the same text, word for word, whatever their titles say. Google puts pages with the same main content into one group and shows one of them, which it picks itself, so the others can stay out of search. Google does not call this spam and gives no penalty for it. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/same-text-a/</code>: same text as 1 other page(s): /defects/same-text-b/</li>
+      <li><code>/defects/same-text-b/</code>: same text as 1 other page(s): /defects/same-text-a/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Decide which address should be found. Redirect the others to it with a 301, or name it in their canonical when they have to stay open. When each page is needed, give each a text of its own.</p>
+  </div>
+  <div class="action-item info" id="finding-88">
+    <h4>Pages with nearly the same text <span class="severity info">Info</span></h4>
+    <p>Pages share at least 85% of their text; menus, sidebars and other text the whole site repeats are not counted. Google puts pages whose main content is very similar into one group and shows one of them, which it picks itself. Language versions, pages of one list, and goods or records that differ in numbers or characteristics are not named here. This is a measure of the text, not Google&#x27;s own verdict. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/similar-text-a/</code>: nearly the same text as 1 other page(s): /defects/similar-text-b/ (88%)</li>
+      <li><code>/defects/similar-text-b/</code>: nearly the same text as 1 other page(s): /defects/similar-text-a/ (88%)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Compare the pages. When they answer the same question, merge them into the fuller one and redirect the rest to it with a 301. When each is needed, rewrite them so that each says what only it can say.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-3" data-score="85">2.3 On-Page SEO</h3>
+  <p><strong>Score:</strong> <span class="status-pass">85/100</span> (checks run: 20)</p>
+  <h4>Findings</h4>
+  <div class="action-item high" id="finding-13">
+    <h4>Missing title <span class="severity high">High</span></h4>
+    <p>The page has no title tag. Search engines then build the result title from other text, such as the main heading.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-title/</code>: no &lt;title&gt; element</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add a title element that names the page in the words a searcher would use.</p>
+  </div>
+  <div class="action-item medium" id="finding-42">
+    <h4>Duplicate titles <span class="severity medium">Medium</span></h4>
+    <p>Several indexable pages share one title, so a search result cannot tell them apart.</p>
+    <p><strong>Affected:</strong> 4 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-title-a/</code>: same title as 1 other page(s): /defects/duplicate-title-b/</li>
+      <li><code>/defects/duplicate-title-b/</code>: same title as 1 other page(s): /defects/duplicate-title-a/</li>
+      <li><code>/ru/дефекты/дубль-а/</code>: same title as 1 other page(s): /ru/дефекты/дубль-б/</li>
+      <li><code>/ru/дефекты/дубль-б/</code>: same title as 1 other page(s): /ru/дефекты/дубль-а/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Give each page its own title.</p>
+  </div>
+  <div class="action-item medium" id="finding-43">
+    <h4>Missing H1 <span class="severity medium">Medium</span></h4>
+    <p>No H1 heading was found on the page.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/frames/</code>: no H1 element with text</li>
+      <li><code>/defects/missing-h1/</code>: no H1 element with text</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add one H1 that names the page.</p>
+  </div>
+  <div class="action-item medium" id="finding-44">
+    <h4>Missing meta description <span class="severity medium">Medium</span></h4>
+    <p>The page has no meta description. Search engines write their own snippet when none is given.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-description/</code>: no &lt;meta name=&quot;description&quot;&gt; with content</li>
+      <li><code>/ru/дефекты/без-описания/</code>: no &lt;meta name=&quot;description&quot;&gt; with content</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add a meta description that sums up the page in one or two sentences.</p>
+  </div>
+  <div class="action-item medium" id="finding-45">
+    <h4>Duplicate head tags <span class="severity medium">Medium</span></h4>
+    <p>The same title, meta tag or canonical appears more than once, so it is unclear which one search engines and social platforms read.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-meta-tags/</code>: meta description x2</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Keep one title, one meta description, one robots tag, one viewport, one canonical and one of each Open Graph tag.</p>
+  </div>
+  <div class="action-item medium" id="finding-46">
+    <h4>Title or description outside the head <span class="severity medium">Medium</span></h4>
+    <p>The title or the meta description stands after the end of &lt;head&gt;, in the body. Google documents meta tags as part of &lt;head&gt;, and tools that read the head (Lighthouse among them) report the page as having none. A framework that streams metadata (Next.js) writes them there for browsers and for crawlers it does not recognise.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/streamed-metadata/</code>: title at byte 2539, meta description at byte 2595, &lt;head&gt; ends at byte 375</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Print the title and meta description inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent.</p>
+  </div>
+  <div class="action-item medium" id="finding-47">
+    <h4>Links without text <span class="severity medium">Medium</span></h4>
+    <p>Some links have no accessible text: no link text, no label and no image alt text.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/links-without-text/</code>: 1 link(s): /coffee/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Give each link text, an aria-label, or an image with alt text.</p>
+  </div>
+  <div class="action-item medium" id="finding-48">
+    <h4>Missing lang attribute <span class="severity medium">Medium</span></h4>
+    <p>The html element does not declare the page language with a lang attribute.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-lang/</code>: &lt;html&gt; has no lang attribute</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add a lang attribute to the html element.</p>
+  </div>
+  <div class="action-item medium" id="finding-49">
+    <h4>Missing Open Graph tags <span class="severity medium">Medium</span></h4>
+    <p>The page has neither og:title nor og:image, so shared links show no title or preview image.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-open-graph/</code>: no og:title and no og:image</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add og:title and og:image.</p>
+  </div>
+  <div class="action-item medium" id="finding-50">
+    <h4>Title too short <span class="severity medium">Medium</span></h4>
+    <p>The title is shorter than 30 characters. A very short title rarely describes the page well enough to earn a click. This is a heuristic, not a search engine rule.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-too-short/</code>: 17 characters: Short title notes</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Write a title that says what the page is about and for whom.</p>
+  </div>
+  <div class="action-item low" id="finding-74">
+    <h4>Duplicate H1 headings <span class="severity low">Low</span></h4>
+    <p>Several indexable pages share one H1 heading.</p>
+    <p><strong>Affected:</strong> 4 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-h1-a/</code>: same H1 as 1 other page(s): /defects/duplicate-h1-b/</li>
+      <li><code>/defects/duplicate-h1-b/</code>: same H1 as 1 other page(s): /defects/duplicate-h1-a/</li>
+      <li><code>/defects/same-text-a/</code>: same H1 as 1 other page(s): /defects/same-text-b/</li>
+      <li><code>/defects/same-text-b/</code>: same H1 as 1 other page(s): /defects/same-text-a/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Give each page its own H1.</p>
+  </div>
+  <div class="action-item low" id="finding-75">
+    <h4>Duplicate meta descriptions <span class="severity low">Low</span></h4>
+    <p>Several indexable pages share one meta description.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/duplicate-description-a/</code>: same meta description as 1 other page(s): /defects/duplicate-description-b/</li>
+      <li><code>/defects/duplicate-description-b/</code>: same meta description as 1 other page(s): /defects/duplicate-description-a/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Give each page its own meta description.</p>
+  </div>
+  <div class="action-item low" id="finding-76">
+    <h4>Generic link text <span class="severity low">Low</span></h4>
+    <p>Some links in the content use generic text such as &quot;click here&quot;, which says nothing about where they lead.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/generic-anchor/</code>: 1 link(s): &quot;Click here&quot; to http://test-site.example/guides/</li>
+      <li><code>/ru/дефекты/общий-анкор/</code>: 1 link(s): &quot;подробнее&quot; to http://test-site.example/ru/кофе/</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Use link text that says where the link leads.</p>
+  </div>
+  <div class="action-item low" id="finding-77">
+    <h4>Heading level skipped <span class="severity low">Low</span></h4>
+    <p>Heading levels skip inside the main content, for example from H2 to H4. Google Search does not mind heading order, but screen reader users move through a page by heading level.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/heading-level-skip/</code>: 1 skipped heading level(s) in the main content</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Use heading levels in order inside the main content, without skipping one.</p>
+  </div>
+  <div class="action-item low" id="finding-78">
+    <h4>Meta description too long <span class="severity low">Low</span></h4>
+    <p>The meta description is longer than 160 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/description-too-long/</code>: 190 characters: Northern Roast notes on a long description: how the team checks every batch, records the result for customers and then keeps writing about the roast well past the point where a snip...</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Shorten the meta description and lead with the main point.</p>
+  </div>
+  <div class="action-item low" id="finding-79">
+    <h4>Missing og:image <span class="severity low">Low</span></h4>
+    <p>The page has no og:image, so shared links show no preview image.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/missing-og-image/</code>: og:title is present, og:image is not</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add an og:image with an absolute address.</p>
+  </div>
+  <div class="action-item low" id="finding-80">
+    <h4>More than one H1 <span class="severity low">Low</span></h4>
+    <p>The page has more than one H1. Google says there is no ideal number of headings, so this does not affect Search on its own. Check that the most prominent heading names the page.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/multiple-h1/</code>: 2 H1 headings: Two main headings notes, A second main heading on the page</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Keep the heading that names the page as the H1 and demote the others.</p>
+  </div>
+  <div class="action-item low" id="finding-81">
+    <h4>og:url differs from canonical <span class="severity low">Low</span></h4>
+    <p>og:url differs from the canonical, so social shares may point at a different URL than search engines use.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/og-url-differs/</code>: og:url http://test-site.example/coffee/ vs canonical http://test-site.example/defects/og-url-differs/ (a trailing slash difference alone is tolerated)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Set og:url to the canonical address.</p>
+  </div>
+  <div class="action-item low" id="finding-82">
+    <h4>Title too long <span class="severity low">Low</span></h4>
+    <p>The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/title-too-long/</code>: 63 characters: Title too long notes by Northern Roast, written at great length</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Shorten the title and put the words that matter first.</p>
+  </div>
+  <div class="action-item info" id="finding-89">
+    <h4>Lang attribute contradicts the text <span class="severity info">Info</span></h4>
+    <p>The lang attribute names one language and the page is written in another: Russian text under lang=&quot;en&quot;, or English text under lang=&quot;ru&quot;. Screen readers choose the voice and the pronunciation by this attribute (WCAG 3.1.1, level A), so they read such a page wrongly. Google does not use it: it tells the language from the visible text. Either the attribute is wrong, often the default of a template, or the page was never translated. Code, quotes and parts with a lang attribute of their own are not counted. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/russian-lang/</code>: lang is ru, but the text is English: 100% of the letters in 365 words are Latin</li>
+      <li><code>/ru/дефекты/чужой-язык/</code>: lang is en, but the text is Russian: 100% of the letters in 327 words are Cyrillic</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Set the lang attribute to the language the page is written in, for example lang=&quot;ru&quot;. If the page was meant to be in the declared language, translate it.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-4" data-score="98">2.4 Schema / Structured Data</h3>
+  <p><strong>Score:</strong> <span class="status-pass">98/100</span> (checks run: 3)</p>
+  <h4>Findings</h4>
+  <div class="action-item medium" id="finding-51">
+    <h4>Markup misses a required field <span class="severity medium">Medium</span></h4>
+    <p>An item in the JSON-LD has no field that Google requires for its rich result, or the field is empty. Google says that items without a required property are not eligible for rich results; a field of a part of the item, such as a clip of a video, costs only that part. The page itself is indexed as before. Compared by Google&#x27;s lists for breadcrumbs, local business, event, video, job posting and recipe. Whether the values are true is not checked, and Microdata is not read.</p>
+    <p><strong>Affected:</strong> 2 addresses</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/schema-required-field/</code>: Event: location.address; BreadcrumbList: itemListElement.item</li>
+      <li><code>/ru/дефекты/адрес-кофейни/</code>: CafeOrCoffeeShop: address</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add the fields named in the evidence with values the page shows. If the page has no such value, use a type that does not need it, or remove the item or the part of it that asks for the field.</p>
+  </div>
+  <div class="action-item medium" id="finding-52">
+    <h4>Invalid JSON-LD <span class="severity medium">Medium</span></h4>
+    <p>A JSON-LD block is not valid JSON, so search engines cannot read any of it and the page loses the rich result that block was meant to support.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/invalid-jsonld/</code>: 1 of 1 JSON-LD block(s): block 1: Illegal trailing comma before end of object: line 1 column 20 (char 19)</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Fix the JSON syntax of the block so it parses.</p>
+  </div>
+  <div class="action-item info" id="finding-90">
+    <h4>Markup leaves out a recommended field <span class="severity info">Info</span></h4>
+    <p>An item in the JSON-LD has no field that Google recommends and that suits every page of its kind, such as the author of an article or the logo of an organization. The rich result works without it. Google asks for fewer but complete and accurate fields, so add only what the page really shows. Fields that suit only some pages are not named. It takes no points from the score.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/schema-recommended-field/</code>: BlogPosting: image, author</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add the fields named in the evidence when the page shows their values. Leave out what is not known: fewer complete fields are better than guesses.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-5" data-score="97">2.5 Images</h3>
+  <p><strong>Score:</strong> <span class="status-pass">97/100</span> (checks run: 3)</p>
+  <h4>Findings</h4>
+  <div class="action-item medium" id="finding-53">
+    <h4>Broken images <span class="severity medium">Medium</span></h4>
+    <p>Images on the page point at files that do not exist: the server answers 404 or 410. Visitors see an empty place, and an image search has no file to index. Files that answered anything else (403, 429, no answer) are not counted.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/broken-image/</code>: 1 image(s): /static/gone/latte.jpg (HTTP 404)</li>
+    </ul>
+    <p><strong>Evidence:</strong> 1 image(s) gone: /static/gone/latte.jpg (HTTP 404) on 1 page(s)</p>
+    <p><strong>Recommendation:</strong> Put each file back at its address, point the tag at a file that exists, or remove the tag.</p>
+  </div>
+  <div class="action-item medium" id="finding-54">
+    <h4>Images without alt <span class="severity medium">Medium</span></h4>
+    <p>Some images have no alt attribute. Screen readers and image search rely on alt text. An empty alt is correct for decorative images.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/images-missing-alt/</code>: 1 of 2 images: /static/chart.png</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add alt text that describes each image, or an empty alt for a decorative one.</p>
+  </div>
+  <div class="action-item medium" id="finding-55">
+    <h4>Images without dimensions <span class="severity medium">Medium</span></h4>
+    <p>Some images have no width and height attributes, which lets the layout shift while they load.</p>
+    <p><strong>Affected:</strong> 1 address</p>
+    <ul class="finding-evidence">
+      <li><code>/defects/images-missing-dimensions/</code>: 1 of 2 images: /static/chart.png</li>
+    </ul>
+    <p><strong>Recommendation:</strong> Add width and height attributes to each image.</p>
+  </div>
+  <hr class="divider">
+  <h3 id="section-2-6">2.6 Internal Link Weight</h3>
+  <p>Internal PageRank over 856 followed links between 132 pages. A score of 100 is the strongest page of the site. It describes the site's own link structure, not a search engine ranking. A page that matters but sits at the bottom needs links from stronger pages.</p>
+  <h4>Pages with the most internal link weight</h4>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Pages with the most internal link weight"><table>
+    <thead>
+      <tr><th>Page</th><th>Score</th><th>Linking pages</th><th>Clicks from start</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/</code></td><td>100.0</td><td>129</td><td>0</td></tr>
+      <tr><td><code>/ru/</code></td><td>92.1</td><td>129</td><td>1</td></tr>
+      <tr><td><code>/guides/</code></td><td>58.0</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/coffee/</code></td><td>57.4</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/about/</code></td><td>54.3</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/contact/</code></td><td>54.3</td><td>108</td><td>1</td></tr>
+      <tr><td><code>/ru/кофе/</code></td><td>40.2</td><td>20</td><td>2</td></tr>
+      <tr><td><code>/ru/обжарка/</code></td><td>35.2</td><td>20</td><td>2</td></tr>
+      <tr><td><code>/ru/доставка/</code></td><td>16.5</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/ru/дефекты/</code></td><td>16.5</td><td>1</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Indexable pages with the least</h4>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Indexable pages with the least"><table>
+    <thead>
+      <tr><th>Page</th><th>Score</th><th>Linking pages</th><th>Clicks from start</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/landing/spring-sale/</code></td><td>0.9</td><td>0</td><td>no link path</td></tr>
+      <tr><td><code>/defects/missing-title/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/title-too-long/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/title-too-short/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/missing-description/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/description-too-long/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/duplicate-meta-tags/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/missing-h1/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/multiple-h1/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+      <tr><td><code>/defects/heading-level-skip/</code></td><td>1.0</td><td>1</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+  <h3 id="section-2-7">2.7 URL Templates</h3>
+  <p>Addresses grouped by the route that serves them: a path segment mostly of digits is {id}, a segment with many different siblings is {slug}. One template took at most 100 requests of the crawl until every other address was done.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="2.7 URL Templates"><table>
+    <thead>
+      <tr><th>Template</th><th>Known addresses</th><th>Pages checked</th><th>Server response</th><th>Findings</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/defects/{slug}</code></td><td>77</td><td>77</td><td>0 ms</td><td>87</td></tr>
+      <tr><td><code>/ru/дефекты/{slug}</code></td><td>12</td><td>12</td><td>0 ms</td><td>13</td></tr>
+      <tr><td><code>/</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/about</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/accounts/{id}</code></td><td>1</td><td>1</td><td>1 ms</td><td>0</td></tr>
+      <tr><td><code>/archive</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}/harvest</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/archive/{id}/harvest/lot-notes</code></td><td>1</td><td>1</td><td>0 ms</td><td>1</td></tr>
+      <tr><td><code>/coffee</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/coffee/colombia-huila</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/coffee/ethiopia-yirgacheffe</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/coffee/ethiopia-yirgacheffe/sample-pack</code></td><td>1</td><td>1</td><td>0 ms</td><td>1</td></tr>
+      <tr><td><code>/coffee/kenya-nyeri</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td><code>/contact</code></td><td>1</td><td>1</td><td>0 ms</td><td>0</td></tr>
+      <tr><td>Other templates (41)</td><td>40</td><td>30</td><td>0 ms</td><td>18</td></tr>
+    </tbody>
+  </table></div>
+  <p>Server response is the median time to the first byte over the pages checked: one request per page from one computer during this crawl, not data of visitors. Up to 800 ms is good, over 1800 ms is poor (web.dev).</p>
+  <hr class="divider">
+  <h3 id="section-2-8">2.8 Variants of One Address</h3>
+  <p>One page often answers at several addresses. Each line shows where an address leads and what sends it there. The main address here is the one the site's own signals name. Which one Google or Yandex chose is only in Search Console and Yandex Webmaster.</p>
+  <p>Groups of variants: 6 (18 addresses). All signals agree: 0, some name another address: 2, to review: 4.</p>
+  <h4>To review: /defects/canonical-loop/, /defects/canonical-loop/contacts/</h4>
+  <ul>
+    <li><code>/defects/canonical-loop/ → /defects/canonical-loop/contacts/ (redirect by script) → /defects/canonical-loop/ (canonical)</code></li>
+  </ul>
+  <p>The sitemap names /defects/canonical-loop/. Internal links lead to /defects/canonical-loop/ (1), /defects/canonical-loop/contacts/ (1).</p>
+  <p><strong>Recommendation:</strong> The signals go in a circle, so none of these addresses is the main one. Choose it, then point the redirects, the canonical, the sitemap and the links at it.</p>
+  <h4>To review: /defects/canonical-to-broken/, /gone/</h4>
+  <ul>
+    <li><code>/defects/canonical-to-broken/ → /gone/ (canonical)</code></li>
+  </ul>
+  <p>Internal links lead to /defects/canonical-to-broken/ (1).</p>
+  <p><strong>Recommendation:</strong> Everything leads to /gone/, and that address does not answer. Restore it or name another main address.</p>
+  <h4>To review: /gift-cards, /gift-cards/</h4>
+  <ul>
+    <li><code>/gift-cards (leads no further)</code></li>
+    <li><code>/gift-cards/ (leads no further)</code></li>
+  </ul>
+  <p>The sitemap names /gift-cards/. Internal links lead to /gift-cards/ (1). The same content is at /gift-cards, /gift-cards/.</p>
+  <p><strong>Recommendation:</strong> Several addresses show the same page and none of them gives way: /gift-cards, /gift-cards/. Choose the main one and name it in the canonical of the others, or redirect them to it.</p>
+  <h4>To review: /loop/a, /loop/b</h4>
+  <ul>
+    <li><code>/loop/a → /loop/b (redirect 301) → /loop/a (redirect 301)</code></li>
+  </ul>
+  <p>Internal links lead to /loop/a (1).</p>
+  <p><strong>Recommendation:</strong> The signals go in a circle, so none of these addresses is the main one. Choose it, then point the redirects, the canonical, the sitemap and the links at it.</p>
+  <h4>Some signals name another address: main address /coffee/</h4>
+  <ul>
+    <li><code>/old/a → /old/b (redirect 301) → /old/c (redirect 302) → /coffee/ (redirect 301)</code></li>
+    <li><code>/defects/canonical-to-redirect/ → /old-coffee/ (canonical) → /coffee/ (redirect 301)</code></li>
+    <li><code>/defects/javascript-redirect/ → /coffee/ (redirect by script)</code></li>
+  </ul>
+  <p>The sitemap names /coffee/, /defects/javascript-redirect/, /old-coffee/. Internal links lead to /coffee/ (109), /defects/canonical-to-redirect/ (1), /defects/javascript-redirect/ (1), and 2 more. hreflang names /old-coffee/ (1).</p>
+  <p><strong>Recommendation:</strong> Point these straight at the main address: a redirect chain, canonical, sitemap, internal links, hreflang.</p>
+  <h4>Some signals name another address: main address /coffee/ethiopia-yirgacheffe/</h4>
+  <ul>
+    <li><code>/defects/canonical-chain/ → /coffee/ethiopia-yirgacheffe/sample-pack/ (canonical) → /coffee/ethiopia-yirgacheffe/ (canonical)</code></li>
+  </ul>
+  <p>The sitemap names /coffee/ethiopia-yirgacheffe/. Internal links lead to /coffee/ethiopia-yirgacheffe/sample-pack/ (2), /coffee/ethiopia-yirgacheffe/ (1), /defects/canonical-chain/ (1).</p>
+  <p><strong>Recommendation:</strong> Point these straight at the main address: canonical, internal links.</p>
+  <hr class="divider">
+  <h3 id="section-2-9">2.9 Addresses With Parameters</h3>
+  <p>An address with parameters costs a request like any other page. Two addresses that differ in one parameter alone were compared by title, H1, language, cards and main text, from the pages the crawl read. A filter that works only in JavaScript leaves no trace in the HTML of the server.</p>
+  <p>Requests for addresses with parameters: 2 of 141 (1%). By purpose: filter or content (2).</p>
+  <h4>Section <code>/defects</code></h4>
+  <p>Requests in the section: 81, with parameters: 1. Pages read at these paths: 1, different ones: 1.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Section /defects"><table>
+    <thead><tr><th>Parameter</th><th>Purpose by name</th><th>Requests</th><th>What it changes</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>color</code></td><td>filter or content</td><td>1</td><td>not known: the crawl read no two addresses that differ in it alone</td><td>No conclusion.</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Section <code>/shop</code></h4>
+  <p>Requests in the section: 4, with parameters: 1. Pages read at these paths: 2, different ones: 2.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Section /shop"><table>
+    <thead><tr><th>Parameter</th><th>Purpose by name</th><th>Requests</th><th>What it changes</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td><code>roast</code></td><td>filter or content</td><td>1</td><td>the title or the H1 (1 of 1 comparisons)<br><code>/shop/beans/?roast=dark ↔ /shop/beans/</code></td><td>Keep it: the parameter opens another page here. A Clean-param rule must not cover this section.</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+  <h3 id="section-2-10">2.10 Before and After JavaScript</h3>
+  <p>The crawl also opened some pages in Chromium. Below, the HTML the server sent stands beside the page after JavaScript. A title or an H1 written by a script is allowed. A noindex or a canonical changed by a script is a problem and is listed among the findings.</p>
+  <p>Pages opened: 5. The render did not finish: 0. The browser could not read: 0.</p>
+  <p>Pages with the same title, H1, robots and canonical before and after JavaScript: 5.</p>
+  <h4>Pages With Little Text in the HTML</h4>
+  <p>Browser limit for the crawl, in pages: 50. Opened per URL template at first: 3. More only where the pages behave differently or the render did not finish. A page that was not opened is not judged by the others of its template.</p>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="Pages With Little Text in the HTML"><table>
+    <thead><tr><th>URL template</th><th>Pages</th><th>Opened</th><th>What the opened pages show</th><th>Not opened</th></tr></thead>
+    <tbody>
+      <tr><td><code>/defects/{slug}</code></td><td>3</td><td>3</td><td>still short after JavaScript: 3</td><td>0</td></tr>
+      <tr><td><code>/ru/дефекты/{slug}</code></td><td>2</td><td>2</td><td>still short after JavaScript: 2</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <hr class="divider">
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2 id="section-3">3. Action Plan</h2>
+  </div>
+
+  <p>Inside a phase, important pages closed to search come first, then fixes that cover more addresses, then easier ones. Effort is an estimate: the site's source was not read.</p>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Phase 1: Critical Fixes <span class="effort">Week 1</span></h4>
+    <ul>
+      <li>Noindex robots tag (2 addresses): Remove noindex from the robots meta tag if the page should appear in search. <span class="place">Why here: important pages cannot be in search: /defects/noindex-in-sitemap/ (in the sitemap); 2 addresses; a change on every address.</span></li>
+      <li>Noindex in X-Robots-Tag (1 address): Stop sending noindex in the X-Robots-Tag header if the page should appear in search. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Phase 2: High-Impact Improvements <span class="effort">Weeks 2-3</span></h4>
+    <ul>
+      <li>Canonical outside the head (1 address): Print the canonical inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Canonical that redirects back (1 address): Pick one address for the content: let it answer 200, redirect the other one to it on the server with 301 or 308, and point the canonical of both at it. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Canonical to a page that does not load (1 address): Point the canonical at an address that answers 200. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing title (1 address): Add a title element that names the page in the words a searcher would use. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Redirect loop (1 address): Break the loop: make one address answer 200 and redirect the others to it. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Canonical points to another page (4 addresses): Point the canonical at this page, or confirm that the other address is the one to index. <span class="place">Why here: 4 addresses; a change on every address.</span></li>
+      <li>Broken internal links (2 addresses): Point each link at a page that answers 200, or remove it. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Redirect made by a script (2 addresses): Redirect on the server with 301 or 308, for example in the framework&#x27;s redirect rules or middleware, before the page starts streaming. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>HTML larger than 2 MB (1 address): Move inline scripts, styles and data out of the HTML document. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Placeholder text (1 address): Replace the placeholder text with real content. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Frames (1 address): Replace the frameset with one HTML document. <span class="place">Why here: 1 address; text or code to write.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Phase 3: Optimization <span class="effort">Month 2</span></h4>
+    <ul>
+      <li>Broken images (1 address): Put each file back at its address, point the tag at a file that exists, or remove the tag. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Canonical chain (1 address): Point the canonical at the page that is canonical itself. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Canonical to a redirect (1 address): Point the canonical at the final address. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Conflicting character encodings (1 address): Declare the same encoding in the Content-Type header and in the meta tag. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Clean-param merges pages with different content (1 address): Remove the parameter from the Clean-param rule, or narrow its path prefix, so Yandex keeps the addresses whose content differs. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Description not reflected in the text (1 address): Write a meta description that sums up what the page says. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Duplicate head tags (1 address): Keep one title, one meta description, one robots tag, one viewport, one canonical and one of each Open Graph tag. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>First image is lazy loaded (1 address): Remove loading=&quot;lazy&quot; from the first image in the main content. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Title or description outside the head (1 address): Print the title and meta description inside &lt;head&gt;: in Next.js resolve metadata before the page streams (htmlLimitedBots) and keep the CDN from serving one variant to every user agent. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Hreflang link to a page outside the index (1 address): Point the hreflang link at the final, indexable, canonical address of that language version. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>One hreflang code for several addresses (1 address): Give each language and region one address on the page: remove the extra links or correct their codes. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Hreflang code search engines do not read (1 address): Write each hreflang value as a two-letter ISO 639-1 language, optionally followed by an ISO 15924 script and an ISO 3166-1 country (kk-KZ, en-GB, zh-Hant-TW), or x-default. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Hreflang without a self reference (1 address): Add an hreflang link that points to the page itself. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Hreflang link without a return link (1 address): Make every page of a language set name all the others and itself with the same addresses, or remove the link to a page that is not a version of this one. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Images without alt (1 address): Add alt text that describes each image, or an empty alt for a decorative one. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Images without dimensions (1 address): Add width and height attributes to each image. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Invalid JSON-LD (1 address): Fix the JSON syntax of the block so it parses. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Unencoded link paths on a page in a legacy encoding (1 address): Write those link paths percent-encoded in UTF-8 (/%D0%BA%D0%BE%D1%84%D0%B5/ for /кофе/), or serve the pages in UTF-8. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Links without text (1 address): Give each link text, an aria-label, or an image with alt text. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Meta refresh redirect (1 address): Replace the meta refresh with a server-side 301 or 308 redirect. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Address mirrors serve the same page (1 address): Redirect every other form of the address to the page with a 301, path and query kept, in the server or framework rule that serves both. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Address mirrors redirect to the wrong page (1 address): Make the redirect rule keep the path and query, so each form of an address lands on the same page in one 301. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing canonical (1 address): Add a self-referencing canonical link with the absolute address of the page. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing character encoding (1 address): Declare the encoding with &lt;meta charset=&quot;utf-8&quot;&gt; or in the Content-Type header. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing lang attribute (1 address): Add a lang attribute to the html element. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing Open Graph tags (1 address): Add og:title and og:image. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing viewport (1 address): Add &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Page-wide nofollow (1 address): Remove nofollow from the page-level robots rule unless no link on the page should be followed. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Orphan pages (1 address): Link to the page from a related page, or take it out of the sitemap. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Redirect chain (1 address): Redirect the first address straight to the final one. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>A crawler&#x27;s robots.txt group drops the shared rules (1 address): Copy every Disallow rule that should hold for all crawlers into each group written for a single crawler, or remove that group. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Sitemap lists noindex pages (1 address): Take the page out of the sitemap, or remove its noindex. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Sitemap lists addresses that do not answer 200 (1 address): List only addresses that answer 200 in the sitemap. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Title too short (1 address): Write a title that says what the page is about and for whom. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Duplicate titles (4 addresses): Give each page its own title. <span class="place">Why here: 4 addresses; a change on every address.</span></li>
+      <li>Broken scripts or stylesheets (2 addresses): Put each file back at its address, point the tag at the current build of the file, or remove the tag. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Missing H1 (2 addresses): Add one H1 that names the page. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Missing meta description (2 addresses): Add a meta description that sums up the page in one or two sentences. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Markup misses a required field (2 addresses): Add the fields named in the evidence with values the page shows. If the page has no such value, use a type that does not need it, or remove the item or the part of it that asks for the field. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Title not reflected in the text (2 addresses): Write a title that describes what the page says. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Thin content (5 addresses): Expand the page until it fully answers what a visitor came for, or merge it into a fuller page. <span class="place">Why here: 5 addresses; text or code to write.</span></li>
+      <li>URL with parameters (2 addresses): Link to a clean address and set the canonical to it. <span class="place">Why here: 2 addresses; text or code to write.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4 aria-level="3">Phase 4: Backlog <span class="effort">Ongoing</span></h4>
+    <ul>
+      <li>Pages deep in the site (1 address): Link to the page from a hub closer to the start page. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Heading level skipped (1 address): Use heading levels in order inside the main content, without skipping one. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>No x-default in an hreflang set (1 address): Add an hreflang x-default link to the version for visitors whose language no version matches, usually a language selector or the main version, on every page of the set. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Links to addresses robots.txt blocks (1 address): Remove the link, or allow the address in robots.txt if it should be crawled. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Meta description too long (1 address): Shorten the meta description and lead with the main point. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Address mirrors redirect temporarily (1 address): Change the redirect from each other form of the address to a permanent one (301, or 308), path and query kept. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing doctype (1 address): Start the document with &lt;!doctype html&gt;. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Missing og:image (1 address): Add an og:image with an absolute address. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>More than one H1 (1 address): Keep the heading that names the page as the H1 and demote the others. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>og:url differs from canonical (1 address): Set og:url to the canonical address. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Pages missing from the sitemap (1 address): Add the page to the sitemap. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Clean-param rule Yandex cannot read (1 address): Rewrite the rule as Clean-param: name1&amp;name2 /path-prefix, with the prefix in A-Z, a-z, 0-9 and . - / * _ only. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Robots rule with a slash misses the page (1 address): Write the rule without the trailing slash (Disallow: /page), or with $ (Disallow: /page$) to close that one address, when the page was meant to be closed. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Cyrillic letters in robots.txt (1 address): Write each path in its percent-encoded form and each domain name in punycode. <span class="place">Why here: one file or setting of the site; one edit is probably enough.</span></li>
+      <li>Title too long (1 address): Shorten the title and put the words that matter first. <span class="place">Why here: 1 address; one edit is probably enough.</span></li>
+      <li>Duplicate H1 headings (4 addresses): Give each page its own H1. <span class="place">Why here: 4 addresses; a change on every address.</span></li>
+      <li>Duplicate meta descriptions (2 addresses): Give each page its own meta description. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Generic link text (2 addresses): Use link text that says where the link leads. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Internal links to redirects (2 addresses): Link straight to the final address. <span class="place">Why here: 2 addresses; a change on every address.</span></li>
+      <li>Obsolete HTML tags (2 addresses): Replace obsolete tags with current HTML and CSS. <span class="place">Why here: 2 addresses; text or code to write.</span></li>
+      <li>Deeply nested DOM (1 address): Flatten the markup: remove wrapper elements that carry no meaning. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Double slash in URL (1 address): Link to the address with single slashes and redirect the other form. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Latin and Cyrillic letters in one URL word (1 address): Write the word in one alphabet and redirect the old address to the corrected one with a 301. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Long URL (1 address): Use a shorter address for new pages. Changing a live address needs a redirect. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Underscores in URL (1 address): Use hyphens in new addresses. Changing a live address needs a redirect. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Uppercase in URL (1 address): Serve the page at one letter case: redirect the other form to it with 301 or 308, and point the canonical at it. <span class="place">Why here: 1 address; text or code to write.</span></li>
+      <li>Element with many children (1 address): Split or paginate the long list. <span class="place">Why here: 1 address; text or code to write.</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="section" data-flow="continue">
+  <div class="section-header">
+    <h2 id="section-4">4. Data Sources &amp; Methodology</h2>
+  </div>
+  <div class="table-scroll" role="group" tabindex="0" aria-label="4. Data Sources &amp; Methodology"><table>
+    <thead>
+      <tr><th>Source</th><th>Description</th><th>Update Frequency</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Crawl of the site</td><td>Pages read: 132. HTML, links, response headers, robots.txt and sitemaps</td><td>Read on December 26, 2026</td></tr>
+      <tr><td>Pages in a browser</td><td>Pages opened in Chromium: 5. What scripts change in the HTML</td><td>Read on December 26, 2026</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color: #64748b; font-size: 9pt; margin-top: 4mm; text-align: center;">
+    Report generated by Searchwright, December 26, 2026<br>
+    Severities and the score follow fixed rules, version 1.
+  </p>
+</div>
+
+</main>
+</body>
+</html>

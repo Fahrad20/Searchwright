@@ -10,6 +10,7 @@
 <p align="center">
   <a href="README.ru.md">Русский</a> ·
   <a href="#example">Example</a> ·
+  <a href="#sample-report">Report</a> ·
   <a href="#results">Results</a> ·
   <a href="#request-an-audit"><b>Contact</b></a>
 </p>
@@ -47,6 +48,21 @@ Reports are available in English and Russian as HTML, PDF, Excel or CSV. The cor
 
 In this fictional store, **18 product pages** pointed search engines to URLs that redirected back to the original pages. Searchwright set each canonical to the product’s direct URL and verified all 18 fixes.
 
+## Sample report
+
+<p align="center">
+  <a href="https://fahrad20.github.io/Searchwright/report/">
+    <picture>
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/report-mobile.webp">
+      <source media="(max-width: 600px)" srcset="assets/report-mobile.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/report.webp">
+      <img src="assets/report.webp" width="100%" alt="Screen recording of the sample report. The first page shows a score of 75 out of 100 and the main problems. A click on a problem opens its URL, the evidence and the fix. The contents lead to the action plan.">
+    </picture>
+  </a>
+</p>
+
+This is the audit of the test site: **132 pages, 90 findings**. Each finding lists the affected URLs, the evidence and the fix. **[Open the full report](https://fahrad20.github.io/Searchwright/report/)** on a phone or a computer.
+
 ## Results
 
 <p align="center">
@@ -75,11 +91,11 @@ Searchwright rendered the pages in a browser and found **134 canonical loops**. 
     <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/benchmark-mobile.svg">
     <source media="(max-width: 600px)" srcset="assets/benchmark-mobile.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/benchmark.svg">
-    <img src="assets/benchmark.svg" width="100%" alt="Test site. 105 of 105 planted bugs detected, zero false positives. 2.3 seconds from crawling 500 pages to generating the HTML report.">
+    <img src="assets/benchmark.svg" width="100%" alt="Test site. 120 of 120 planted bugs detected, zero false positives. 2.4 seconds from crawling 500 pages to generating the HTML report.">
   </picture>
 </p>
 
-The benchmark measured time from crawl to HTML report on an Apple M1 Pro on 25 December 2026, the median of five runs. The test site has deliberately planted bugs and 26 clean pages. It was built alongside the checks, so these numbers don’t compare Searchwright with other tools.
+The benchmark measured time from crawl to HTML report on an Apple M1 Pro on 26 December 2026, the median of five runs. The test site has deliberately planted bugs and 33 clean pages. It was built alongside the checks, so these numbers don’t compare Searchwright with other tools.
 
 ## Request an audit
 
