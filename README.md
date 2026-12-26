@@ -53,10 +53,10 @@ In this fictional store, **18 product pages** pointed search engines to URLs tha
 <p align="center">
   <a href="https://fahrad20.github.io/Searchwright/report/">
     <picture>
-      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/report-mobile.webp">
-      <source media="(max-width: 600px)" srcset="assets/report-mobile.webp">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/report.webp">
-      <img src="assets/report.webp" width="100%" alt="Screen recording of the sample report. The first page shows a score of 75 out of 100 and the main problems. A click on a problem opens its URL, the evidence and the fix. The contents lead to the action plan.">
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/film/still/report-mobile.webp">
+      <source media="(max-width: 600px)" srcset="docs/film/report-mobile.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/film/still/report.webp">
+      <img src="docs/film/report.webp" width="100%" alt="Screen recording of the sample report. The first page shows a score of 75 out of 100 and the main problems. A click on a problem opens its URL, the evidence and the fix. The contents lead to the action plan.">
     </picture>
   </a>
 </p>

@@ -53,10 +53,10 @@ Searchwright проверяет до **50 000 URL** за один обход п�
 <p align="center">
   <a href="https://fahrad20.github.io/Searchwright/report/ru/">
     <picture>
-      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/still/report-mobile.ru.webp">
-      <source media="(max-width: 600px)" srcset="assets/report-mobile.ru.webp">
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/still/report.ru.webp">
-      <img src="assets/report.ru.webp" width="100%" alt="Запись экрана: пример отчёта. На первом экране оценка 75 из 100 и главные проблемы. По щелчку на проблему открываются её адрес, доказательство и рекомендация. Из содержания можно перейти к плану действий.">
+      <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/film/still/report-mobile.ru.webp">
+      <source media="(max-width: 600px)" srcset="docs/film/report-mobile.ru.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/film/still/report.ru.webp">
+      <img src="docs/film/report.ru.webp" width="100%" alt="Запись экрана: пример отчёта. На первом экране оценка 75 из 100 и главные проблемы. По щелчку на проблему открываются её адрес, доказательство и рекомендация. Из содержания можно перейти к плану действий.">
     </picture>
   </a>
 </p>
